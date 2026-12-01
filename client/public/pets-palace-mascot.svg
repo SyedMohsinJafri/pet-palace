@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="title">
+  <title id="title">Pets Palace puppy and kitten mascot</title>
+  <circle cx="100" cy="100" r="96" fill="#FFFCE6" stroke="#1E2B4D" stroke-width="5"/>
+  <path d="M102 52 C118 36, 148 44, 156 68 C164 92, 152 126, 114 142 C96 130, 94 78, 102 52 Z" fill="#1496D4" stroke="#1E2B4D" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M110 47 L115 30 L129 42 Z" fill="#1496D4" stroke="#1E2B4D" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M144 54 L158 44 L156 63 Z" fill="#1496D4" stroke="#1E2B4D" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M132 45 Q136 56 128 62 M146 57 Q144 68 136 70" stroke="#0E78AB" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <ellipse cx="122" cy="96" rx="16" ry="13" fill="#FFFFFF"/>
+  <circle cx="120" cy="90" r="3.5" fill="#1E2B4D"/>
+  <path d="M114 98 Q121 108 128 97 Z" fill="#EF3E36" stroke="#1E2B4D" stroke-width="2.5"/>
+  <path d="M133 84 Q140 78 146 85" stroke="#1E2B4D" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <path d="M98 54 C74 34, 42 46, 38 78 C34 112, 62 136, 98 144 C114 122, 116 74, 98 54 Z" fill="#FFF2B2" stroke="#1E2B4D" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M46 66 C30 74, 28 112, 44 120 C56 125, 58 94, 52 72 Z" fill="#FFD23F" stroke="#1E2B4D" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M62 76 Q70 68 78 76" stroke="#1E2B4D" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <ellipse cx="95" cy="68" rx="5.5" ry="4" fill="#1E2B4D"/>
+  <path d="M84 82 Q102 80 100 104 Q88 106 84 82 Z" fill="#1E2B4D"/>
+  <path d="M90 92 C98 92, 104 104, 97 112 C90 118, 84 106, 90 92 Z" fill="#EF3E36" stroke="#1E2B4D" stroke-width="2.5"/>
+  <rect x="74" y="128" width="22" height="12" rx="6" fill="#FFFFFF" stroke="#1E2B4D" stroke-width="3.5"/>
+  <rect x="96" y="128" width="22" height="12" rx="6" fill="#FFFFFF" stroke="#1E2B4D" stroke-width="3.5"/>
+</svg>

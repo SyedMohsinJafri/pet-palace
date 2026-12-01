@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pets Palace | Happy Paws, Loving Hearts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Fredoka"', 'sans-serif'],
+                    },
+                    colors: {
+                        butter: {
+                            50: '#FFFDF2',
+                            100: '#FFFCE6',
+                            200: '#FFF9D6',
+                            300: '#FFF2B2',
+                        },
+                        navy: {
+                            700: '#2A3B66',
+                            800: '#1E2B4D',
+                            900: '#141D36',
+                        },
+                        skybrand: {
+                            50: '#EBF8FF',
+                            100: '#D4F0FF',
+                            400: '#38B6FF',
+                            500: '#1496D4',
+                            600: '#0E78AB',
+                        },
+                        sunny: {
+                            100: '#FFF6CC',
+                            300: '#FFEA79',
+                            400: '#FFD23F',
+                            500: '#F5BE18',
+                        },
+                        coral: {
+                            50: '#FFF0EF',
+                            100: '#FFE0DE',
+                            400: '#F65A52',
+                            500: '#EF3E36',
+                            600: '#D62C24',
+                        }
+                    },
+                    boxShadow: {
+                        'cartoon': '0 4px 0 0 #1E2B4D',
+                        'cartoon-sm': '0 3px 0 0 #1E2B4D',
+                        'cartoon-lg': '0 7px 0 0 #1E2B4D',
+                        'soft-sky': '0 14px 35px -10px rgba(20, 150, 212, 0.22)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+/* =========================================
+   PETS PALACE - RESPONSIVE MEDIA QUERIES
+========================================= */
+
+@media (min-width: 1441px) {
+    .max-w-7xl { max-width: 1400px !important; }
+    section { padding-left: 40px; padding-right: 40px; }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .max-w-7xl { padding-left: 24px; padding-right: 24px; }
+    h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+    .grid { gap: 20px; }
+    img { max-width: 100%; }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+    .max-w-7xl { padding-left: 20px; padding-right: 20px; }
+    section { padding-top: 55px; padding-bottom: 55px; }
+    h1 { font-size: 2.8rem; line-height: 1.15; }
+    h2 { font-size: 2rem; }
+    .grid { gap: 18px; }
+    .w-72.h-72 { width: 280px; height: 280px; }
+    body { overflow-x: hidden; }
+}
+
+@media (min-width: 481px) and (max-width: 640px) {
+    .max-w-7xl { padding-left: 18px; padding-right: 18px; }
+    section { padding-top: 45px; padding-bottom: 45px; }
+    h1 { font-size: 2.4rem; line-height: 1.15; }
+    h2 { font-size: 1.8rem; }
+    p { line-height: 1.6; }
+    .w-72.h-72 { width: 250px; height: 250px; }
+    .grid { gap: 14px; }
+    img { max-width: 100%; height: auto; }
+    #quickview-modal .max-w-2xl,
+    #cart-drawer,
+    #wishlist-drawer { width: 95% !important; max-width: 95% !important; }
+}
+
+@media (max-width: 480px) {
+    html { overflow-x: hidden; }
+    body { overflow-x: hidden; width: 100%; }
+    .max-w-7xl { width: 100%; padding-left: 14px; padding-right: 14px; }
+    section { padding-top: 35px; padding-bottom: 35px; }
+    h1 { font-size: 2rem; line-height: 1.15; }
+    h2 { font-size: 1.6rem; line-height: 1.25; }
+    h3 { font-size: 1.1rem; }
+    p { font-size: 14px; line-height: 1.6; }
+    header .max-w-7xl { gap: 8px; }
+    header img { max-width: 42px; }
+    header button { min-width: 36px; }
+    .w-72.h-72 { width: 220px; height: 220px; }
+    button { max-width: 100%; }
+    .grid { gap: 12px; }
+    .grid > div { min-width: 0; }
+    img { max-width: 100%; object-fit: cover; }
+    input, select, textarea { max-width: 100%; min-width: 0; font-size: 14px; }
+    #quickview-modal .max-w-2xl { width: 94% !important; max-width: 94% !important; margin: 10px auto; max-height: 90vh; overflow-y: auto; }
+    #cart-drawer, #wishlist-drawer { width: 100% !important; max-width: 100% !important; }
+    footer { text-align: center; }
+    footer .grid { gap: 25px; }
+}
+
+@media (max-width: 380px) {
+    h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.45rem; }
+    .max-w-7xl { padding-left: 10px; padding-right: 10px; }
+    .w-72.h-72 { width: 190px; height: 190px; }
+    button { font-size: 12px; }
+    .grid { gap: 9px; }
+}
+
+* { box-sizing: border-box; }
+html, body { max-width: 100%; }
+img, video { max-width: 100%; }
+
+@media screen and (max-width: 640px) {
+    html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+    .hero-logo { width: 50px !important; max-width: 40vw; height: auto !important; }
+    .logo img { max-width: 130px; height: auto; }
+    .hero { display: flex; flex-direction: column; width: 100%; text-align: center; }
+    .hero-content, .hero-image { width: 100%; max-width: 100%; }
+    .hero-image img { max-width: 85%; height: auto; }
+    .hero button { width: 100%; max-width: 100%; }
+    .hero-image { position: relative; right: auto; left: auto; transform: none; }
+}
+
+@media screen and (max-width: 560px) {
+    header .max-w-7xl { gap: 5px; }
+    header img { max-width: 30px !important; height: auto; object-fit: contain; }
+
+    /* Icon buttons (search, wishlist, bag) stay as small circles */
+    header button {
+        min-width: 36px !important;
+        width: 36px;
+        height: 36px;
+        flex-shrink: 1;
+        padding: 5px;
+    }
+
+    /* Category buttons keep their pill shape and text */
+    header .desktop-nav button,
+    header .secondary-bar button {
+        width: auto !important;
+        height: auto !important;
+        min-width: 0 !important;
+        padding: 6px 10px !important;
+        font-size: 12px !important;
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+}
+
+/* =========================================
+   CATEGORY LINKS
+   1000px and up: inside the main navbar
+   Below 1000px: centered second bar under the navbar
+========================================= */
+.desktop-nav { display: none; }
+.secondary-bar { display: block; }
+
+@media (min-width: 1000px) {
+    .desktop-nav { display: flex; }
+    .secondary-bar { display: none; }
+}
+
+/* Second bar: wraps and centers, never overflows the screen */
+#secondary-nav { width: 100%; }
+#secondary-nav .cat-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+#secondary-nav .cat-row button { white-space: nowrap; }
+
+/* Tablets: 641px - 999px */
+@media (min-width: 641px) and (max-width: 999px) {
+    #secondary-nav .cat-row button {
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+}
+
+/* Phones: 640px and below */
+@media (max-width: 640px) {
+    .secondary-bar { padding-left: 8px; padding-right: 8px; }
+    #secondary-nav { padding-left: 0; padding-right: 0; }
+    #secondary-nav .cat-row { gap: 6px; }
+    #secondary-nav .cat-row button {
+        padding: 6px 10px;
+        font-size: 12px;
+        border-width: 2px;
+    }
+}
+    </style>
+</head>
+<body class="bg-butter-100 text-navy-800 font-sans antialiased selection:bg-sunny-400 selection:text-navy-800 overflow-x-hidden">
+
+    <!-- Reusable Inline SVG Mascot Definition -->
+    <svg class="hidden" aria-hidden="true">
+        <defs>
+            <g id="pets-palace-mascot-art">
+                <circle cx="100" cy="100" r="96" fill="#FFFCE6" stroke="#1E2B4D" stroke-width="5"/>
+                <path d="M102 52 C118 36, 148 44, 156 68 C164 92, 152 126, 114 142 C96 130, 94 78, 102 52 Z" fill="#1496D4" stroke="#1E2B4D" stroke-width="4.5" stroke-linejoin="round"/>
+                <path d="M110 47 L115 30 L129 42 Z" fill="#1496D4" stroke="#1E2B4D" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M144 54 L158 44 L156 63 Z" fill="#1496D4" stroke="#1E2B4D" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M132 45 Q136 56 128 62 M146 57 Q144 68 136 70" stroke="#0E78AB" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <ellipse cx="122" cy="96" rx="16" ry="13" fill="#FFFFFF"/>
+                <circle cx="120" cy="90" r="3.5" fill="#1E2B4D"/>
+                <path d="M114 98 Q121 108 128 97 Z" fill="#EF3E36" stroke="#1E2B4D" stroke-width="2.5"/>
+                <path d="M133 84 Q140 78 146 85" stroke="#1E2B4D" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                <path d="M98 54 C74 34, 42 46, 38 78 C34 112, 62 136, 98 144 C114 122, 116 74, 98 54 Z" fill="#FFF2B2" stroke="#1E2B4D" stroke-width="4.5" stroke-linejoin="round"/>
+                <path d="M46 66 C30 74, 28 112, 44 120 C56 125, 58 94, 52 72 Z" fill="#FFD23F" stroke="#1E2B4D" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M62 76 Q70 68 78 76" stroke="#1E2B4D" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <ellipse cx="95" cy="68" rx="5.5" ry="4" fill="#1E2B4D"/>
+                <path d="M84 82 Q102 80 100 104 Q88 106 84 82 Z" fill="#1E2B4D"/>
+                <path d="M90 92 C98 92, 104 104, 97 112 C90 118, 84 106, 90 92 Z" fill="#EF3E36" stroke="#1E2B4D" stroke-width="2.5"/>
+                <rect x="74" y="128" width="22" height="12" rx="6" fill="#FFFFFF" stroke="#1E2B4D" stroke-width="3.5"/>
+                <rect x="96" y="128" width="22" height="12" rx="6" fill="#FFFFFF" stroke="#1E2B4D" stroke-width="3.5"/>
+            </g>
+        </defs>
+    </svg>
+
+    <!-- 1. Announcement Banner -->
+    <div class="bg-navy-800 text-butter-100 text-xs sm:text-sm py-2.5 px-4 text-center font-semibold border-b-2 border-navy-900">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3">
+            <span class="inline-flex items-center gap-2">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-coral-500 ring-2 ring-sunny-400 animate-ping"></span>
+                <span>Free Nationwide Delivery on Orders Above <strong id="free-ship-threshold" class="text-sunny-400 font-extrabold">Rs. 3,500</strong></span>
+            </span>
+            <span class="hidden sm:inline text-skybrand-400 font-bold">•</span>
+            <span class="text-skybrand-400 font-bold">100% Vet-Approved Pet Essentials</span>
+        </div>
+    </div>
+
+    <!-- 2. Sticky Header -->
+    <header class="sticky top-0 z-40 bg-butter-50/95 backdrop-blur-md border-b-2 border-navy-800 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 sm:h-22 gap-3">
+
+                <!-- Brand Logo & Wordmark -->
+                <a href="#" onclick="resetFilters()" class="flex items-center gap-3 group focus:outline-none shrink-0">
+                    <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-butter-100 border-2 border-navy-800 shadow-cartoon-sm overflow-hidden flex items-center justify-center group-hover:scale-105 transition-transform hero-logo">
+                        <img
+                            src="WhatsApp Image 2026-11-25 at 8.32.07 PM.jpeg"
+                            alt="Pets Palace Hugging Puppy & Kitten Logo"
+                            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                            class="w-full h-full object-cover"
+                        >
+                        <svg class="hidden w-full h-full" viewBox="0 0 200 200">
+                            <use href="#pets-palace-mascot-art"/>
+                        </svg>
+                    </div>
+                    <div class="leading-none">
+                        <div class="font-display font-bold text-2xl sm:text-[26px] tracking-tight flex items-center gap-1.5">
+                            <span class="text-sunny-400" style="-webkit-text-stroke: 1.2px #1E2B4D; text-shadow: 0 2px 0 #1E2B4D;">Pets</span>
+                            <span class="text-skybrand-500" style="-webkit-text-stroke: 1px #1E2B4D; text-shadow: 0 2px 0 #1E2B4D;">Palace</span>
+                        </div>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-navy-700 block mt-0.5">Happy Paws & Hearts</span>
+                    </div>
+                </a>
+
+                <!-- Category Links: main navbar at 1000px and up -->
+                <nav class="desktop-nav items-center gap-1.5">
+                    <button onclick="navigateAndFilter('Dogs')" class="px-4 py-2 rounded-full text-sm font-bold text-navy-800 hover:bg-sunny-300/70 transition-colors whitespace-nowrap">🐶 Dogs</button>
+                    <button onclick="navigateAndFilter('Cats')" class="px-4 py-2 rounded-full text-sm font-bold text-navy-800 hover:bg-skybrand-100 transition-colors whitespace-nowrap">🐱 Cats</button>
+                    <button onclick="navigateAndFilter('Toys')" class="px-4 py-2 rounded-full text-sm font-bold text-navy-800 hover:bg-coral-100 transition-colors whitespace-nowrap">🧸 Toys</button>
+                    <button onclick="navigateAndFilter('Grooming')" class="px-4 py-2 rounded-full text-sm font-bold text-navy-800 hover:bg-skybrand-100 transition-colors whitespace-nowrap">✨ Grooming</button>
+                    <button onclick="navigateAndFilter('Nutrition')" class="px-4 py-2 rounded-full text-sm font-bold text-navy-800 hover:bg-sunny-300 transition-colors whitespace-nowrap">🍖 Nutrition</button>
+                    <button onclick="navigateAndFilter('All', true)" class="px-4 py-2 rounded-full text-sm font-extrabold bg-sunny-400 text-navy-800 border-2 border-navy-800 shadow-cartoon-sm hover:-translate-y-0.5 transition-all flex items-center gap-1.5 whitespace-nowrap">
+                        <span class="text-coral-500">★</span> Best Sellers
+                    </button>
+                </nav>
+
+                <!-- Right Controls -->
+                <div class="flex items-center gap-2 sm:gap-2.5">
+
+                    <!-- Instant Search Trigger -->
+                    <button onclick="toggleSearchBar()" aria-label="Search products" class="p-2.5 rounded-full bg-white hover:bg-sunny-300 text-navy-800 border-2 border-navy-800 shadow-cartoon-sm transition-colors">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+                        </svg>
+                    </button>
+
+                    <!-- Wishlist Heart Drawer Button -->
+                    <button onclick="openWishlist()" aria-label="Open wishlist" class="relative p-2.5 rounded-full bg-white hover:bg-coral-50 text-navy-800 border-2 border-navy-800 shadow-cartoon-sm transition-colors">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-coral-500" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z"/>
+                        </svg>
+                        <span id="wishlist-badge" class="absolute -top-2 -right-1.5 bg-sunny-400 text-navy-800 border-2 border-navy-800 text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center">2</span>
+                    </button>
+
+                    <!-- Shopping Bag Drawer Button -->
+                    <button onclick="openCart()" aria-label="Open shopping bag" class="relative p-2.5 rounded-full bg-skybrand-500 hover:bg-skybrand-400 text-white border-2 border-navy-800 shadow-cartoon-sm transition-all">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/>
+                        </svg>
+                        <span id="cart-badge" class="absolute -top-2 -right-1.5 bg-coral-500 text-white border-2 border-navy-800 text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center transition-transform">2</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Collapsible Instant Search Bar -->
+            <div id="search-drawer" class="hidden pb-4">
+                <div class="relative max-w-2xl mx-auto">
+                    <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="Search cloud beds, feather wands, grain-free kibble, dental chews..." class="w-full pl-11 pr-20 py-3 rounded-2xl bg-white border-2 border-navy-800 focus:ring-4 focus:ring-sunny-300 outline-none text-sm font-semibold text-navy-800 shadow-cartoon-sm">
+                    <svg class="w-5 h-5 text-skybrand-500 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+                    </svg>
+                    <button onclick="clearSearch()" class="absolute right-3 top-2.5 text-xs font-extrabold bg-butter-200 hover:bg-sunny-400 text-navy-800 px-2.5 py-1 rounded-xl border border-navy-800">Clear</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Secondary Category Bar: below 1000px only, centered, wraps instead of overflowing -->
+        <div class="secondary-bar bg-sunny-100 border-t-2 border-navy-800">
+            <nav id="secondary-nav" class="py-2.5 px-4 sm:px-6">
+                <div class="cat-row">
+                    <button onclick="navigateAndFilter('Dogs')" class="px-4 py-2 rounded-full text-sm font-bold text-navy-800 bg-white border-2 border-navy-800 hover:bg-sunny-300 transition-colors">🐶 Dogs</button>
+                    <button onclick="navigateAndFilter('Cats')" class="px-4 py-2 rounded-full text-sm font-bold text-navy-800 bg-white border-2 border-navy-800 hover:bg-skybrand-100 transition-colors">🐱 Cats</button>
+                    <button onclick="navigateAndFilter('Toys')" class="px-4 py-2 rounded-full text-sm font-bold text-navy-800 bg-white border-2 border-navy-800 hover:bg-coral-100 transition-colors">🧸 Toys</button>
+                    <button onclick="navigateAndFilter('Grooming')" class="px-4 py-2 rounded-full text-sm font-bold text-navy-800 bg-white border-2 border-navy-800 hover:bg-skybrand-100 transition-colors">✨ Grooming</button>
+                    <button onclick="navigateAndFilter('Nutrition')" class="px-4 py-2 rounded-full text-sm font-bold text-navy-800 bg-white border-2 border-navy-800 hover:bg-sunny-300 transition-colors">🍖 Nutrition</button>
+                    <button onclick="navigateAndFilter('All', true)" class="px-4 py-2 rounded-full text-sm font-extrabold bg-sunny-400 text-navy-800 border-2 border-navy-800 shadow-cartoon-sm hover:-translate-y-0.5 transition-all flex items-center gap-1.5">
+                        <span class="text-coral-500">★</span> Best Sellers
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 3. Hero Section -->
+        <section class="relative overflow-hidden bg-gradient-to-b from-butter-100 via-butter-200 to-butter-50 pt-10 pb-16 sm:py-16 lg:py-20 border-b-2 border-navy-800">
+            <div class="absolute top-10 left-8 text-sunny-400/50 text-4xl select-none pointer-events-none rotate-12">🐾</div>
+            <div class="absolute bottom-12 left-1/3 text-coral-400/35 text-3xl select-none pointer-events-none -rotate-12">❤️</div>
+            <div class="absolute top-16 right-12 text-skybrand-400/40 text-4xl select-none pointer-events-none rotate-6">🐾</div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                    <div class="lg:col-span-6 text-center lg:text-left space-y-6">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border-2 border-navy-800 shadow-cartoon-sm text-xs sm:text-sm font-extrabold text-navy-800">
+                            <span class="text-coral-500 text-base">♥</span>
+                            <span>Pakistan's Most Loved Pet Boutique</span>
+                        </div>
+
+                        <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[58px] text-navy-800 leading-[1.08] tracking-tight">
+                            Happy Paws, <span class="text-coral-500">Loving Hearts</span> — Everything Your Best Friend Needs.
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-navy-700 font-medium max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                            From cloud-soft orthopedic puppy beds and grain-free feasts to feather cat wands and soothing oatmeal baths—crafted with tail-wagging care.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-1">
+                            <button onclick="navigateAndFilter('All', true)" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-skybrand-500 hover:bg-skybrand-400 text-white font-display font-bold text-lg border-2 border-navy-800 shadow-cartoon hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2">
+                                <span>Shop Best Sellers</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                                </svg>
+                            </button>
+
+                            <a href="#starter-bundle-section" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-sunny-400 hover:bg-sunny-300 text-navy-800 font-display font-bold text-lg border-2 border-navy-800 shadow-cartoon hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2">
+                                <span>🎁 Explore Bundles</span>
+                            </a>
+                        </div>
+
+                        <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6 text-xs sm:text-sm font-bold text-navy-800">
+                            <span class="flex items-center gap-1.5 bg-white px-3.5 py-2 rounded-xl border-2 border-navy-800">
+                                <span class="text-skybrand-500">✔</span> Vet-Approved Formulas
+                            </span>
+                            <span class="flex items-center gap-1.5 bg-white px-3.5 py-2 rounded-xl border-2 border-navy-800">
+                                <span class="text-coral-500">✔</span> Cash on Delivery
+                            </span>
+                            <span class="flex items-center gap-1.5 bg-white px-3.5 py-2 rounded-xl border-2 border-navy-800">
+                                <span class="text-sunny-500">✔</span> 30-Day Happiness Promise
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 relative flex items-center justify-center py-6">
+                        <div class="relative w-72 h-72 sm:w-96 sm:h-96 flex items-center justify-center">
+                            <div class="absolute inset-0 rounded-full bg-skybrand-400/20 border-2 border-dashed border-skybrand-500 animate-spin" style="animation-duration: 38s;"></div>
+                            <div class="absolute inset-4 rounded-full bg-sunny-300/40"></div>
+
+                            <div class="relative w-60 h-60 sm:w-80 sm:h-80 rounded-full bg-butter-100 border-4 border-navy-800 shadow-cartoon-lg overflow-hidden flex items-center justify-center z-10">
+                                <img
+                                    src="WhatsApp Image 2026-11-25 at 8.32.07 PM.jpeg"
+                                    alt="Pets Palace Official Hugging Puppy and Kitten Logo"
+                                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                    class="w-full h-full object-cover"
+                                >
+                                <svg class="hidden w-full h-full" viewBox="0 0 200 200">
+                                    <use href="#pets-palace-mascot-art"/>
+                                    <text x="100" y="172" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#FFD23F" stroke="#1E2B4D" stroke-width="1.5">Pets Palace</text>
+                                </svg>
+                            </div>
+
+                            <button onclick="navigateAndFilter('Dogs')" class="z-20 absolute -top-3 -left-3 sm:-left-8 bg-sunny-300 hover:bg-sunny-400 text-navy-800 p-3 sm:p-3.5 rounded-2xl border-2 border-navy-800 shadow-cartoon transition-transform hover:scale-105 text-left flex items-center gap-2.5">
+                                <span class="w-9 h-9 rounded-xl bg-white border-2 border-navy-800 flex items-center justify-center text-lg">🐶</span>
+                                <div>
+                                    <p class="font-display font-bold text-xs sm:text-sm leading-tight">Dog Essentials</p>
+                                    <p class="text-[11px] font-bold text-navy-700">Beds & Kibble →</p>
+                                </div>
+                            </button>
+
+                            <button onclick="navigateAndFilter('Cats')" class="z-20 absolute top-6 -right-3 sm:-right-8 bg-skybrand-400 hover:bg-skybrand-500 text-white p-3 sm:p-3.5 rounded-2xl border-2 border-navy-800 shadow-cartoon transition-transform hover:scale-105 text-left flex items-center gap-2.5">
+                                <span class="w-9 h-9 rounded-xl bg-white border-2 border-navy-800 flex items-center justify-center text-lg">🐱</span>
+                                <div>
+                                    <p class="font-display font-bold text-xs sm:text-sm leading-tight">Cat Favorites</p>
+                                    <p class="text-[11px] font-bold text-butter-100">Caves & Wands →</p>
+                                </div>
+                            </button>
+
+                            <button onclick="navigateAndFilter('Toys')" class="z-20 absolute bottom-4 -left-3 sm:-left-6 bg-coral-500 hover:bg-coral-400 text-white p-3 sm:p-3.5 rounded-2xl border-2 border-navy-800 shadow-cartoon transition-transform hover:scale-105 text-left flex items-center gap-2.5">
+                                <span class="w-9 h-9 rounded-xl bg-white border-2 border-navy-800 flex items-center justify-center text-lg">🦴</span>
+                                <div>
+                                    <p class="font-display font-bold text-xs sm:text-sm leading-tight">Playtime Toys</p>
+                                    <p class="text-[11px] font-bold text-butter-100">Chews & Teasers →</p>
+                                </div>
+                            </button>
+
+                            <div class="z-20 absolute -bottom-3 -right-2 sm:-right-6 bg-white px-4 py-2.5 rounded-2xl border-2 border-navy-800 shadow-cartoon flex items-center gap-2">
+                                <span class="text-sunny-400 text-base">★</span>
+                                <div class="leading-tight">
+                                    <p class="font-display font-bold text-xs sm:text-sm text-navy-800">4.9/5 Rating</p>
+                                    <p class="text-[10px] font-bold text-skybrand-600">2,400+ Happy Pet Parents</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Shop by Pet / Category Cards -->
+        <section class="py-12 sm:py-16 bg-butter-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-sunny-300 border-2 border-navy-800 text-xs font-extrabold uppercase tracking-wider mb-2">Shop By Companion</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-navy-800">Pick Your Pet's Happy Place</h2>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+                    <button onclick="navigateAndFilter('Dogs')" class="group bg-sunny-300 hover:bg-sunny-400 p-5 rounded-3xl border-2 border-navy-800 shadow-cartoon hover:-translate-y-1 transition-all text-center flex flex-col items-center">
+                        <div class="w-16 h-16 rounded-2xl bg-white border-2 border-navy-800 flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">🐶</div>
+                        <h3 class="font-display font-bold text-lg text-navy-800">Dogs</h3>
+                        <p class="text-xs font-bold text-navy-700 mt-0.5">Beds, Bowls & Chews</p>
+                    </button>
+
+                    <button onclick="navigateAndFilter('Cats')" class="group bg-skybrand-400 hover:bg-skybrand-500 p-5 rounded-3xl border-2 border-navy-800 shadow-cartoon hover:-translate-y-1 transition-all text-center flex flex-col items-center text-white">
+                        <div class="w-16 h-16 rounded-2xl bg-white border-2 border-navy-800 flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">🐱</div>
+                        <h3 class="font-display font-bold text-lg">Cats</h3>
+                        <p class="text-xs font-bold text-butter-100 mt-0.5">Igloos & Feather Wands</p>
+                    </button>
+
+                    <button onclick="navigateAndFilter('Toys')" class="group bg-coral-500 hover:bg-coral-400 p-5 rounded-3xl border-2 border-navy-800 shadow-cartoon hover:-translate-y-1 transition-all text-center flex flex-col items-center text-white">
+                        <div class="w-16 h-16 rounded-2xl bg-white border-2 border-navy-800 flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">🎾</div>
+                        <h3 class="font-display font-bold text-lg">Play & Toys</h3>
+                        <p class="text-xs font-bold text-butter-100 mt-0.5">Ropes & Squeakers</p>
+                    </button>
+
+                    <button onclick="navigateAndFilter('Grooming')" class="group bg-skybrand-100 hover:bg-skybrand-400/40 p-5 rounded-3xl border-2 border-navy-800 shadow-cartoon hover:-translate-y-1 transition-all text-center flex flex-col items-center">
+                        <div class="w-16 h-16 rounded-2xl bg-white border-2 border-navy-800 flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">🛁</div>
+                        <h3 class="font-display font-bold text-lg text-navy-800">Grooming & Care</h3>
+                        <p class="text-xs font-bold text-navy-700 mt-0.5">Oatmeal & Aloe Wash</p>
+                    </button>
+
+                    <button onclick="navigateAndFilter('Nutrition')" class="col-span-2 sm:col-span-1 group bg-butter-200 hover:bg-sunny-300 p-5 rounded-3xl border-2 border-navy-800 shadow-cartoon hover:-translate-y-1 transition-all text-center flex flex-col items-center">
+                        <div class="w-16 h-16 rounded-2xl bg-white border-2 border-navy-800 flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">🍖</div>
+                        <h3 class="font-display font-bold text-lg text-navy-800">Treats & Nutrition</h3>
+                        <p class="text-xs font-bold text-navy-700 mt-0.5">Grain-Free & Dental</p>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Interactive Product Catalog Grid -->
+        <section id="shop-collection" class="py-14 sm:py-20 bg-white border-t-2 border-navy-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-skybrand-100 text-skybrand-600 border border-navy-800 text-xs font-extrabold uppercase tracking-wider mb-2">Tail-Wagging Favorites</span>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl text-navy-800">Explore Our Pet Palace Collection</h2>
+                    </div>
+
+                    <div id="category-pills" class="flex items-center gap-2 overflow-x-auto pb-2 lg:pb-0">
+                        <button onclick="setCategoryFilter('All')" data-category="All" class="filter-pill px-4 py-2 rounded-full text-sm font-extrabold whitespace-nowrap border-2 border-navy-800 bg-navy-800 text-sunny-400 shadow-cartoon-sm transition-all">
+                            All Essentials
+                        </button>
+                        <button onclick="setCategoryFilter('Dogs')" data-category="Dogs" class="filter-pill px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap border-2 border-navy-800 bg-butter-100 text-navy-800 hover:bg-sunny-300 transition-all">
+                            🐶 Dogs
+                        </button>
+                        <button onclick="setCategoryFilter('Cats')" data-category="Cats" class="filter-pill px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap border-2 border-navy-800 bg-butter-100 text-navy-800 hover:bg-skybrand-100 transition-all">
+                            🐱 Cats
+                        </button>
+                        <button onclick="setCategoryFilter('Toys')" data-category="Toys" class="filter-pill px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap border-2 border-navy-800 bg-butter-100 text-navy-800 hover:bg-coral-100 transition-all">
+                            🧸 Toys
+                        </button>
+                        <button onclick="setCategoryFilter('Grooming')" data-category="Grooming" class="filter-pill px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap border-2 border-navy-800 bg-butter-100 text-navy-800 hover:bg-skybrand-100 transition-all">
+                            ✨ Grooming
+                        </button>
+                        <button onclick="setCategoryFilter('Nutrition')" data-category="Nutrition" class="filter-pill px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap border-2 border-navy-800 bg-butter-100 text-navy-800 hover:bg-sunny-300 transition-all">
+                            🍖 Nutrition
+                        </button>
+                    </div>
+                </div>
+
+                <div id="filter-status-bar" class="hidden mb-6 flex items-center justify-between bg-butter-200 px-5 py-3 rounded-2xl border-2 border-navy-800 text-sm">
+                    <span id="filter-status-text" class="font-extrabold text-navy-800">Showing Best Sellers</span>
+                    <button onclick="resetFilters()" class="text-coral-600 font-extrabold underline hover:text-coral-500">Show All Products</button>
+                </div>
+
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7"></div>
+
+                <div id="empty-products" class="hidden text-center py-16 bg-butter-100 rounded-3xl border-2 border-navy-800">
+                    <div class="text-5xl mb-3">🐾</div>
+                    <h3 class="font-display font-bold text-2xl text-navy-800 mb-1">No goodies matched your search</h3>
+                    <p class="text-sm font-medium text-navy-700 mb-5">Try another keyword or reset your filters to browse all pet favorites.</p>
+                    <button onclick="resetFilters()" class="px-6 py-3 rounded-2xl bg-skybrand-500 text-white font-display font-bold border-2 border-navy-800 shadow-cartoon">
+                        View All Products
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Special Bundle / Promo Banner -->
+        <section id="starter-bundle-section" class="py-12 sm:py-16 bg-butter-100 border-t-2 border-navy-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-gradient-to-r from-navy-800 via-navy-800 to-skybrand-600 rounded-[2.25rem] border-3 border-navy-800 shadow-cartoon-lg p-7 sm:p-10 lg:p-12 text-white relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 w-56 h-56 rounded-full bg-skybrand-400/20 pointer-events-none"></div>
+                    <div class="absolute top-6 right-10 text-sunny-400 text-3xl hidden md:block">✨</div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                        <div class="lg:col-span-8 space-y-4 text-center lg:text-left">
+                            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-coral-500 text-white border-2 border-white text-xs font-extrabold uppercase tracking-wider">
+                                <span>🔥 Limited Time Bundle • Save 20%</span>
+                            </div>
+                            <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-sunny-400 leading-tight">
+                                New Pet Parent Starter Kit — Save 20%
+                            </h2>
+                            <p class="text-butter-100 text-sm sm:text-base max-w-2xl leading-relaxed font-medium">
+                                Everything you need for a joyful homecoming: includes our <strong class="text-white">Orthopedic Cloud Bed</strong>, <strong class="text-white">Gentle Oatmeal & Aloe Shampoo</strong>, <strong class="text-white">Anti-Slip Slow Feeder Bowl</strong>, and a surprise <strong class="text-sunny-300">Squeaky Rope Toy</strong>!
+                            </p>
+                            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                                <div class="bg-navy-900/70 px-4 py-2 rounded-2xl border border-skybrand-400/40">
+                                    <span class="text-xs text-skybrand-400 block font-bold">Bundle Deal Price</span>
+                                    <div class="flex items-baseline gap-2">
+                                        <span id="bundle-price-now" class="font-display font-bold text-2xl text-sunny-400">Rs. 6,800</span>
+                                        <span id="bundle-price-was" class="text-sm line-through text-butter-200/60">Rs. 8,500</span>
+                                    </div>
+                                </div>
+                                <button onclick="addStarterBundle()" class="px-7 py-4 rounded-2xl bg-sunny-400 hover:bg-sunny-300 text-navy-800 font-display font-bold text-base sm:text-lg border-2 border-navy-900 shadow-cartoon hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                                    <span>🛍️ Add Starter Kit to Bag</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-4 flex justify-center">
+                            <div class="bg-butter-100 text-navy-800 p-5 rounded-3xl border-2 border-navy-900 shadow-cartoon max-w-xs w-full text-center space-y-3">
+                                <div class="text-4xl">🐶🐱🎁</div>
+                                <h3 class="font-display font-bold text-xl">4-in-1 Royal Box</h3>
+                                <ul class="text-xs font-bold text-left space-y-1.5 text-navy-700 bg-white p-3.5 rounded-2xl border border-navy-800">
+                                    <li>✓ Orthopedic Cloud Bed</li>
+                                    <li>✓ Oatmeal & Aloe Wash</li>
+                                    <li>✓ Anti-Slip Slow Feeder</li>
+                                    <li>✓ Free Chew Toy Gift</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Customer Love / Testimonials & Pet Care Tips -->
+        <section class="py-16 sm:py-20 bg-butter-50 border-t-2 border-navy-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-coral-500 text-white border-2 border-navy-800 text-xs font-extrabold uppercase tracking-wider mb-2">Customer Love & Care Tips</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-navy-800">Trusted Across Lahore, Karachi & Islamabad</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-14">
+                    <div class="bg-white p-7 rounded-3xl border-2 border-navy-800 shadow-cartoon flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-sunny-400 text-lg tracking-wider">★★★★★</span>
+                                <span class="px-3 py-1 rounded-full bg-sunny-300 border border-navy-800 text-xs font-extrabold text-navy-800">📍 Lahore</span>
+                            </div>
+                            <p class="text-sm sm:text-base text-navy-800 font-medium leading-relaxed mb-6">
+                                "My Golden Retriever Bruno fell asleep on the Orthopedic Cloud Dog Bed within two minutes! Fast delivery in DHA Lahore and adorable packaging."
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t-2 border-butter-200 flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-full bg-sunny-400 border-2 border-navy-800 flex items-center justify-center font-display font-bold text-lg">A</div>
+                            <div>
+                                <p class="font-display font-bold text-base text-navy-800">Ayesha Tariq & Bruno</p>
+                                <p class="text-xs font-bold text-skybrand-600">Purchased Orthopedic Cloud Bed</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-7 rounded-3xl border-2 border-navy-800 shadow-cartoon flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-sunny-400 text-lg tracking-wider">★★★★★</span>
+                                <span class="px-3 py-1 rounded-full bg-skybrand-100 border border-navy-800 text-xs font-extrabold text-navy-800">📍 Karachi</span>
+                            </div>
+                            <p class="text-sm sm:text-base text-navy-800 font-medium leading-relaxed mb-6">
+                                "Mochi is obsessed with the Interactive Feather Cat Wand and Cozy Plush Igloo! Finally a Pakistani pet shop with genuine vet-approved quality."
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t-2 border-butter-200 flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-full bg-skybrand-400 text-white border-2 border-navy-800 flex items-center justify-center font-display font-bold text-lg">Z</div>
+                            <div>
+                                <p class="font-display font-bold text-base text-navy-800">Zainab Raza & Mochi</p>
+                                <p class="text-xs font-bold text-skybrand-600">Purchased Plush Igloo Cat Cave</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-7 rounded-3xl border-2 border-navy-800 shadow-cartoon flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-sunny-400 text-lg tracking-wider">★★★★★</span>
+                                <span class="px-3 py-1 rounded-full bg-coral-100 border border-navy-800 text-xs font-extrabold text-navy-800">📍 Islamabad</span>
+                            </div>
+                            <p class="text-sm sm:text-base text-navy-800 font-medium leading-relaxed mb-6">
+                                "The Oatmeal & Aloe Pet Shampoo cleared up our Beagle's dry coat right away, and the Slow Feeder Bowl stopped him from gulping his kibble!"
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t-2 border-butter-200 flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-full bg-coral-500 text-white border-2 border-navy-800 flex items-center justify-center font-display font-bold text-lg">H</div>
+                            <div>
+                                <p class="font-display font-bold text-base text-navy-800">Hamza Malik & Coco</p>
+                                <p class="text-xs font-bold text-skybrand-600">Purchased Oatmeal Shampoo & Bowl</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="bg-butter-200 p-5 rounded-2xl border-2 border-navy-800 flex items-start gap-3.5">
+                        <span class="w-10 h-10 rounded-xl bg-sunny-400 border-2 border-navy-800 flex items-center justify-center text-lg shrink-0">🥣</span>
+                        <div>
+                            <h4 class="font-display font-bold text-base text-navy-800">Vet Tip: Slow Down Mealtime</h4>
+                            <p class="text-xs font-semibold text-navy-700 mt-1">Maze slow-feeder bowls improve digestion and prevent bloating in eager pups.</p>
+                        </div>
+                    </div>
+                    <div class="bg-skybrand-50 p-5 rounded-2xl border-2 border-navy-800 flex items-start gap-3.5">
+                        <span class="w-10 h-10 rounded-xl bg-skybrand-400 text-white border-2 border-navy-800 flex items-center justify-center text-lg shrink-0">🪶</span>
+                        <div>
+                            <h4 class="font-display font-bold text-base text-navy-800">Vet Tip: 15 Mins Daily Play</h4>
+                            <p class="text-xs font-semibold text-navy-700 mt-1">Interactive feather wand sessions keep indoor cats agile, stress-free, and happy.</p>
+                        </div>
+                    </div>
+                    <div class="bg-coral-50 p-5 rounded-2xl border-2 border-navy-800 flex items-start gap-3.5">
+                        <span class="w-10 h-10 rounded-xl bg-coral-500 text-white border-2 border-navy-800 flex items-center justify-center text-lg shrink-0">🦷</span>
+                        <div>
+                            <h4 class="font-display font-bold text-base text-navy-800">Vet Tip: Natural Dental Care</h4>
+                            <p class="text-xs font-semibold text-navy-700 mt-1">Daily natural dental chews help reduce tartar buildup and keep puppy kisses fresh.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-800 text-butter-100 border-t-4 border-sunny-400 pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-navy-700">
+
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-14 h-14 rounded-full bg-butter-100 border-2 border-sunny-400 overflow-hidden flex items-center justify-center shrink-0">
+                            <img
+                                src="WhatsApp Image 2026-11-25 at 8.32.07 PM.jpeg"
+                                alt="Pets Palace Logo"
+                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                class="w-full h-full object-cover"
+                            >
+                            <svg class="hidden w-full h-full" viewBox="0 0 200 200">
+                                <use href="#pets-palace-mascot-art"/>
+                            </svg>
+                        </div>
+                        <div class="font-display font-bold text-2xl">
+                            <span class="text-sunny-400">Pets</span> <span class="text-skybrand-400">Palace</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-butter-200/85 leading-relaxed">
+                        Where every puppy wag and kitten purr is celebrated with safe, vet-approved, and joyful pet essentials.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-sunny-400 text-lg mb-3">Shop Categories</h4>
+                    <ul class="space-y-2 text-sm font-semibold">
+                        <li><button onclick="navigateAndFilter('Dogs')" class="hover:text-sunny-400 transition-colors">🐶 Dog Essentials</button></li>
+                        <li><button onclick="navigateAndFilter('Cats')" class="hover:text-skybrand-400 transition-colors">🐱 Cat Favorites</button></li>
+                        <li><button onclick="navigateAndFilter('Toys')" class="hover:text-coral-400 transition-colors">🧸 Playtime Toys</button></li>
+                        <li><button onclick="navigateAndFilter('Grooming')" class="hover:text-skybrand-400 transition-colors">✨ Grooming & Care</button></li>
+                        <li><button onclick="navigateAndFilter('Nutrition')" class="hover:text-sunny-400 transition-colors">🍖 Treats & Nutrition</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-skybrand-400 text-lg mb-3">Pet Parent Help</h4>
+                    <ul class="space-y-2 text-sm font-semibold text-butter-200/85">
+                        <li>Free Shipping Above Rs. 3,500</li>
+                        <li>Cash on Delivery Nationwide</li>
+                        <li>30-Day Happiness Guarantee</li>
+                        <li>Vet-Approved Quality Assurance</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-sunny-400 text-lg mb-3">Join the Happy Paws Club</h4>
+                    <p class="text-xs text-butter-200/80 mb-3">Get 15% off your first order + seasonal pet care tips!</p>
+                    <form onsubmit="handleNewsletter(event)" class="flex gap-2">
+                        <input type="email" id="newsletter-email" required placeholder="Your email..." class="w-full px-3.5 py-2.5 rounded-xl bg-white text-navy-800 text-xs font-bold outline-none border-2 border-navy-900">
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-coral-500 hover:bg-coral-400 text-white font-display font-bold text-xs border-2 border-navy-900 shrink-0">
+                            Join
+                        </button>
+                        <!-- Floating WhatsApp Button -->
+<a href="https://wa.me/923001234567?text=Hello%20Pets%20Palace!%20I%20need%20some%20information."
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Chat on WhatsApp"
+   style="
+       position: fixed;
+       bottom: 25px;
+       right: 25px;
+       width: 60px;
+       height: 60px;
+       background-color: #25D366;
+       color: white;
+       border-radius: 50%;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       font-size: 32px;
+       text-decoration: none;
+       box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+       z-index: 99999;
+       transition: transform 0.3s ease;
+   "
+   onmouseover="this.style.transform='scale(1.1)'"
+   onmouseout="this.style.transform='scale(1)'">
+
+    <i class="fab fa-whatsapp"></i>
+
+</a>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold text-butter-200/70">
+                <p>© 2026 Pets Palace. Made with ❤️ for dogs, cats & their humans.</p>
+                <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-navy-700 text-sunny-400">COD Available</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-navy-700 text-skybrand-400">24–48h Dispatch</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Quick-View Product Modal -->
+    <div id="quickview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-900/70 backdrop-blur-xs">
+        <div class="bg-butter-50 rounded-3xl max-w-2xl w-full overflow-hidden border-3 border-navy-800 shadow-cartoon-lg">
+            <div id="quickview-content" class="grid grid-cols-1 md:grid-cols-2"></div>
+        </div>
+    </div>
+
+    <!-- Wishlist Slide-Over Drawer -->
+    <div id="wishlist-overlay" onclick="closeWishlist()" class="fixed inset-0 z-50 hidden bg-navy-900/60 backdrop-blur-xs"></div>
+    <aside id="wishlist-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-butter-50 border-l-3 border-navy-800 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-5 bg-sunny-300 border-b-2 border-navy-800 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="text-coral-500 text-xl">♥</span>
+                <h2 class="font-display font-bold text-xl text-navy-800">Saved Favorites</h2>
+            </div>
+            <button onclick="closeWishlist()" class="p-2 rounded-full bg-white border-2 border-navy-800 text-navy-800 hover:bg-coral-100">✕</button>
+        </div>
+        <div id="wishlist-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    </aside>
+
+    <!-- Shopping Cart Drawer -->
+    <div id="cart-overlay" onclick="closeCart()" class="fixed inset-0 z-50 hidden bg-navy-900/60 backdrop-blur-xs"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-butter-50 border-l-3 border-navy-800 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+
+        <div class="p-5 bg-skybrand-500 text-white border-b-2 border-navy-800 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <h2 class="font-display font-bold text-xl">Your Pets Palace Bag</h2>
+                <span id="drawer-item-count" class="px-2.5 py-0.5 rounded-full bg-sunny-400 text-navy-800 border border-navy-800 text-xs font-extrabold">2 items</span>
+            </div>
+            <button onclick="closeCart()" aria-label="Close bag" class="p-2 rounded-full bg-white text-navy-800 border-2 border-navy-800 hover:bg-sunny-300 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="px-5 py-3.5 bg-butter-200 border-b-2 border-navy-800">
+            <p id="shipping-progress-text" class="text-xs font-extrabold text-navy-800 mb-2">🎉 Free Nationwide Delivery Unlocked!</p>
+            <div class="w-full h-3 bg-white rounded-full border-2 border-navy-800 overflow-hidden">
+                <div id="shipping-progress-bar" class="h-full bg-skybrand-500 transition-all duration-300" style="width: 100%"></div>
+            </div>
+        </div>
+
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3.5"></div>
+
+        <div id="cart-footer" class="p-5 bg-white border-t-2 border-navy-800 space-y-3.5">
+            <div class="space-y-1 text-sm font-bold">
+                <div class="flex justify-between text-navy-700">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">Rs. 0</span>
+                </div>
+                <div class="flex justify-between text-navy-700">
+                    <span>Nationwide Delivery</span>
+                    <span id="cart-shipping" class="text-skybrand-600 font-extrabold">FREE</span>
+                </div>
+                <div class="flex justify-between text-lg font-display font-bold text-navy-800 pt-2 border-t-2 border-butter-200">
+                    <span>Total</span>
+                    <span id="cart-total" class="text-coral-500 text-xl">Rs. 0</span>
+                </div>
+            </div>
+
+            <button onclick="openExpressCheckout()" class="w-full py-3.5 rounded-2xl bg-sunny-400 hover:bg-sunny-300 text-navy-800 font-display font-bold text-lg border-2 border-navy-800 shadow-cartoon hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                <span>⚡ Express Checkout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 bg-navy-800 text-white px-5 py-3.5 rounded-2xl border-2 border-sunny-400 shadow-cartoon">
+        <span class="w-6 h-6 rounded-full bg-sunny-400 text-navy-800 flex items-center justify-center font-extrabold text-xs">🐾</span>
+        <span id="toast-message" class="text-sm font-bold">Added to your bag!</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. CURATED 8-PRODUCT CATALOG
+        // ==========================================
+        const PRODUCTS = [
+            {
+                id: 1, name: "Orthopedic Cloud Dog Bed", petTag: "Dog", category: "Dogs", badge: "Best Seller", bestSeller: true, rating: 4.9, reviews: 412, pricePKR: 4650, priceUSD: 17,
+                image: "https://images.unsplash.com/photo-1591946614720-90a587da4a36?auto=format&fit=crop&w=700&q=80",
+                fallbackText: "Orthopedic+Cloud+Dog+Bed",
+                description: "Plush bolstering with high-density memory foam to cradle sleepy pups and relieve joint pressure.",
+                highlights: ["Removable machine-washable velvet cover", "Non-slip paw-grip bottom", "Vet-recommended spine support"]
+            },
+            {
+                id: 2, name: "Interactive Feather Cat Wand", petTag: "Cat", category: "Toys", badge: "Play Favorite", bestSeller: true, rating: 4.9, reviews: 298, pricePKR: 1150, priceUSD: 4.5,
+                image: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=700&q=80",
+                fallbackText: "Feather+Cat+Wand",
+                description: "Flexible teaser wand with fluttering natural feathers and tiny chime bell that triggers playful pounces.",
+                highlights: ["Includes 3 replaceable feather refills", "Lightweight comfort grip", "Safe non-toxic dyes"]
+            },
+            {
+                id: 3, name: "Grain-Free Salmon & Chicken Kibble", petTag: "Dog", category: "Nutrition", badge: "Vet Approved", bestSeller: true, rating: 4.8, reviews: 365, pricePKR: 2850, priceUSD: 10.5,
+                image: "https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=700&q=80",
+                fallbackText: "Grain-Free+Kibble",
+                description: "Protein-rich wild salmon and free-range chicken recipe packed with Omega-3s for glossy coats and boundless energy.",
+                highlights: ["Zero corn, wheat, or soy fillers", "Prebiotics for sensitive tummies", "2.5 kg resealable freshness bag"]
+            },
+            {
+                id: 4, name: "Gentle Oatmeal & Aloe Pet Shampoo", petTag: "Dog", category: "Grooming", badge: "Soothing", bestSeller: false, rating: 4.9, reviews: 214, pricePKR: 1450, priceUSD: 5.5,
+                image: "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=700&q=80",
+                fallbackText: "Oatmeal+Aloe+Shampoo",
+                description: "Tear-free colloidal oatmeal and organic aloe vera wash that calms dry, itchy skin for both puppies and kittens.",
+                highlights: ["pH-balanced & sulfate-free", "Safe for dogs & cats 8+ weeks", "Fresh honey-vanilla scent"]
+            },
+            {
+                id: 5, name: "Indestructible Chew Rope & Squeaky Bone", petTag: "Dog", category: "Toys", badge: "Tough Chewer", bestSeller: true, rating: 4.8, reviews: 330, pricePKR: 1350, priceUSD: 5,
+                image: "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=700&q=80",
+                fallbackText: "Chew+Rope+Squeaky+Bone",
+                description: "Tightly woven natural cotton tug rope paired with a durable squeaky bone that cleans teeth during playtime.",
+                highlights: ["Massages gums & cleans plaque", "Built-in puncture-resistant squeaker", "Great for tug-of-war & fetch"]
+            },
+            {
+                id: 6, name: "Cozy Plush Igloo Cat Cave", petTag: "Cat", category: "Cats", badge: "Cozy Pick", bestSeller: true, rating: 4.9, reviews: 276, pricePKR: 3400, priceUSD: 12.5,
+                image: "https://images.unsplash.com/photo-1545249390-6bdfa286032f?auto=format&fit=crop&w=700&q=80",
+                fallbackText: "Plush+Igloo+Cat+Cave",
+                description: "Semi-enclosed cloud-fleece hideaway with a removable plush cushion for cats who love warm, secure catnaps.",
+                highlights: ["Self-warming sherpa interior", "Foldable 2-in-1 bed design", "Machine washable inner pillow"]
+            },
+            {
+                id: 7, name: "Stainless Steel Anti-Slip Slow Feeder Bowl", petTag: "Dog", category: "Dogs", badge: "Smart Meal", bestSeller: false, rating: 4.8, reviews: 189, pricePKR: 1650, priceUSD: 6,
+                image: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=700&q=80",
+                fallbackText: "Slow+Feeder+Bowl",
+                description: "Food-grade 304 stainless steel puzzle bowl with silicone base that slows fast eaters by up to 5x.",
+                highlights: ["Rust-proof & dishwasher safe", "360° non-skid rubber ring", "Prevents gulping & indigestion"]
+            },
+            {
+                id: 8, name: "Natural Dental Chew Sticks", petTag: "Cat", category: "Nutrition", badge: "Fresh Breath", bestSeller: false, rating: 4.9, reviews: 245, pricePKR: 1250, priceUSD: 4.5,
+                image: "https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=700&q=80",
+                fallbackText: "Natural+Dental+Chews",
+                description: "Mint, parsley, and catnip-infused crunchy dental sticks that scrub away tartar while rewarding good behavior.",
+                highlights: ["100% digestible natural ingredients", "Freshens breath naturally", "28 sticks per pack"]
+            }
+        ];
+
+        const STARTER_BUNDLE = {
+            id: 99,
+            name: "New Pet Parent Starter Kit (Save 20%)",
+            petTag: "Bundle",
+            category: "Bundles",
+            pricePKR: 6800,
+            priceUSD: 25,
+            image: "https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?auto=format&fit=crop&w=500&q=80"
+        };
+
+        // ==========================================
+        // 2. APPLICATION STATE
+        // ==========================================
+        let state = {
+            currency: 'PKR',
+            activeCategory: 'All',
+            onlyBestSellers: false,
+            searchQuery: '',
+            wishlist: [1, 6],
+            cart: [
+                { id: 1, qty: 1 },
+                { id: 2, qty: 1 }
+            ]
+        };
+
+        const FREE_SHIP_PKR = 3500;
+        const FREE_SHIP_USD = 15;
+        const SHIP_FEE_PKR = 250;
+        const SHIP_FEE_USD = 2;
+
+        // ==========================================
+        // 3. CURRENCY & PRICE FORMATTING
+        // ==========================================
+        function formatProductPrice(item) {
+            return state.currency === 'PKR'
+                ? `Rs. ${item.pricePKR.toLocaleString()}`
+                : `$${item.priceUSD.toFixed(2)}`;
+        }
+
+        function formatCurrency(pkr, usd) {
+            return state.currency === 'PKR'
+                ? `Rs. ${pkr.toLocaleString()}`
+                : `$${usd.toFixed(2)}`;
+        }
+
+        // ==========================================
+        // 4. FILTERING & PRODUCT GRID RENDERING
+        // ==========================================
+        function setCategoryFilter(category) {
+            state.activeCategory = category;
+            state.onlyBestSellers = false;
+            updateFilterPills();
+            renderProducts();
+        }
+
+        function navigateAndFilter(category, bestSellers = false) {
+            state.activeCategory = category;
+            state.onlyBestSellers = bestSellers;
+            updateFilterPills();
+            renderProducts();
+            document.getElementById('shop-collection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function handleSearch(val) {
+            state.searchQuery = val.trim().toLowerCase();
+            renderProducts();
+        }
+
+        function clearSearch() {
+            const inp = document.getElementById('search-input');
+            if (inp) inp.value = '';
+            state.searchQuery = '';
+            renderProducts();
+        }
+
+        function resetFilters() {
+            state.activeCategory = 'All';
+            state.onlyBestSellers = false;
+            state.searchQuery = '';
+            const inp = document.getElementById('search-input');
+            if (inp) inp.value = '';
+            updateFilterPills();
+            renderProducts();
+        }
+
+        function updateFilterPills() {
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                const cat = btn.getAttribute('data-category');
+                if (cat === state.activeCategory && !state.onlyBestSellers) {
+                    btn.className = "filter-pill px-4 py-2 rounded-full text-sm font-extrabold whitespace-nowrap border-2 border-navy-800 bg-navy-800 text-sunny-400 shadow-cartoon-sm transition-all";
+                } else {
+                    btn.className = "filter-pill px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap border-2 border-navy-800 bg-butter-100 text-navy-800 hover:bg-sunny-300 transition-all";
+                }
+            });
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-products');
+            const statusBar = document.getElementById('filter-status-bar');
+            const statusText = document.getElementById('filter-status-text');
+
+            const filtered = PRODUCTS.filter(p => {
+                const matchCat = state.activeCategory === 'All' || p.category === state.activeCategory || (state.activeCategory === 'Cats' && p.petTag === 'Cat') || (state.activeCategory === 'Dogs' && p.petTag === 'Dog');
+                const matchBest = !state.onlyBestSellers || p.bestSeller;
+                const matchSearch = !state.searchQuery ||
+                    p.name.toLowerCase().includes(state.searchQuery) ||
+                    p.category.toLowerCase().includes(state.searchQuery) ||
+                    p.petTag.toLowerCase().includes(state.searchQuery);
+                return matchCat && matchBest && matchSearch;
+            });
+
+            if (state.onlyBestSellers || state.searchQuery) {
+                statusBar.classList.remove('hidden');
+                statusText.textContent = state.onlyBestSellers
+                    ? `★ Showing Best Sellers (${filtered.length} items)`
+                    : `🔍 Results for "${state.searchQuery}" (${filtered.length} items)`;
+            } else {
+                statusBar.classList.add('hidden');
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => {
+                const isWishlisted = state.wishlist.includes(product.id);
+                const petBadgeClass = product.petTag === 'Dog'
+                    ? 'bg-sunny-300 text-navy-800'
+                    : 'bg-skybrand-400 text-white';
+
+                return `
+                <article class="group bg-butter-50 rounded-3xl border-2 border-navy-800 shadow-cartoon hover:shadow-cartoon-lg hover:-translate-y-1 transition-all duration-200 flex flex-col overflow-hidden">
+                    <div class="relative aspect-square bg-white border-b-2 border-navy-800 overflow-hidden">
+                        <img
+                            src="${product.image}"
+                            alt="${product.name}"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x600/FFFCE6/1E2B4D?text=${product.fallbackText}';"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-extrabold border-2 border-navy-800 ${petBadgeClass} shadow-cartoon-sm">
+                            ${product.petTag === 'Dog' ? '🐶 Dog' : '🐱 Cat'}
+                        </span>
+
+                        <button
+                            onclick="toggleWishlist(${product.id})"
+                            aria-label="Toggle wishlist"
+                            class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white hover:bg-coral-50 border-2 border-navy-800 shadow-cartoon-sm flex items-center justify-center transition-transform active:scale-90"
+                        >
+                            <svg class="w-4 h-4 ${isWishlisted ? 'text-coral-500 fill-coral-500' : 'text-navy-800'}" fill="${isWishlisted ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+                            </svg>
+                        </button>
+
+                        <button
+                            onclick="openQuickView(${product.id})"
+                            class="absolute bottom-3 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-white/95 hover:bg-sunny-400 text-navy-800 text-xs font-extrabold border-2 border-navy-800 shadow-cartoon-sm opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition-all whitespace-nowrap"
+                        >
+                            👀 Quick View
+                        </button>
+                    </div>
+
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-skybrand-600">${product.badge}</span>
+                                <span class="text-xs font-extrabold text-navy-800 flex items-center gap-1">
+                                    <span class="text-sunny-400">★</span> ${product.rating} <span class="text-navy-700/60">(${product.reviews})</span>
+                                </span>
+                            </div>
+
+                            <h3 onclick="openQuickView(${product.id})" class="font-display font-bold text-lg text-navy-800 leading-snug hover:text-skybrand-600 cursor-pointer transition-colors mb-2">
+                                ${product.name}
+                            </h3>
+                        </div>
+
+                        <div class="pt-3 mt-2 border-t-2 border-butter-200 flex items-center justify-between gap-2">
+                            <span class="font-display font-bold text-xl text-navy-800">${formatProductPrice(product)}</span>
+
+                            <button
+                                onclick="addToCart(${product.id})"
+                                class="px-4 py-2 rounded-xl bg-skybrand-500 hover:bg-skybrand-400 active:scale-95 text-white text-xs sm:text-sm font-display font-bold border-2 border-navy-800 shadow-cartoon-sm transition-all"
+                            >
+                                + Add to Bag
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 5. WISHLIST
+        // ==========================================
+        function toggleWishlist(productId) {
+            const idx = state.wishlist.indexOf(productId);
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (idx > -1) {
+                state.wishlist.splice(idx, 1);
+                showToast(`Removed "${product.name}" from saved favorites`);
+            } else {
+                state.wishlist.push(productId);
+                showToast(`♥ Saved "${product.name}" to favorites!`);
+            }
+            updateWishlistBadge();
+            renderProducts();
+            renderWishlist();
+        }
+
+        function updateWishlistBadge() {
+            document.getElementById('wishlist-badge').textContent = state.wishlist.length;
+        }
+
+        function openWishlist() {
+            document.getElementById('wishlist-overlay').classList.remove('hidden');
+            document.getElementById('wishlist-drawer').classList.remove('translate-x-full');
+            renderWishlist();
+        }
+
+        function closeWishlist() {
+            document.getElementById('wishlist-overlay').classList.add('hidden');
+            document.getElementById('wishlist-drawer').classList.add('translate-x-full');
+        }
+
+        function renderWishlist() {
+            const container = document.getElementById('wishlist-items-container');
+            if (state.wishlist.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 space-y-3">
+                        <div class="text-4xl">💛</div>
+                        <h3 class="font-display font-bold text-xl text-navy-800">No saved favorites yet</h3>
+                        <p class="text-xs font-semibold text-navy-700">Tap the heart icon on any product to save it here for your pet.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = state.wishlist.map(id => {
+                const p = PRODUCTS.find(item => item.id === id);
+                if (!p) return '';
+                return `
+                    <div class="flex items-center gap-3.5 bg-white p-3.5 rounded-2xl border-2 border-navy-800 shadow-cartoon-sm">
+                        <img src="${p.image}" alt="${p.name}" class="w-16 h-16 rounded-xl object-cover border border-navy-800 shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-display font-bold text-sm text-navy-800 truncate">${p.name}</h4>
+                            <p class="text-xs font-extrabold text-skybrand-600 mt-0.5">${formatProductPrice(p)}</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="addToCart(${p.id}); closeWishlist();" class="px-3 py-1 rounded-lg bg-sunny-400 text-navy-800 text-xs font-extrabold border border-navy-800">Move to Bag</button>
+                                <button onclick="toggleWishlist(${p.id})" class="text-xs font-bold text-coral-500 hover:underline">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 6. QUICK-VIEW MODAL
+        // ==========================================
+        function openQuickView(productId) {
+            const p = PRODUCTS.find(item => item.id === productId);
+            if (!p) return;
+
+            const modal = document.getElementById('quickview-modal');
+            const content = document.getElementById('quickview-content');
+
+            content.innerHTML = `
+                <div class="relative bg-white aspect-square md:aspect-auto border-b-2 md:border-b-0 md:border-r-2 border-navy-800">
+                    <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null;this.src='https://placehold.co/600x600/FFFCE6/1E2B4D?text=${p.fallbackText}';" class="w-full h-full object-cover">
+                    <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-extrabold border-2 border-navy-800 ${p.petTag === 'Dog' ? 'bg-sunny-300 text-navy-800' : 'bg-skybrand-400 text-white'}">
+                        ${p.petTag === 'Dog' ? '🐶 Dog Essential' : '🐱 Cat Favorite'}
+                    </span>
+                </div>
+                <div class="p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-skybrand-600">${p.badge}</span>
+                            <button onclick="closeQuickView()" class="w-8 h-8 rounded-full bg-white border-2 border-navy-800 font-bold text-navy-800 hover:bg-coral-100">✕</button>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-navy-800 mb-2">${p.name}</h3>
+                        <div class="flex items-center gap-2 text-xs font-extrabold mb-4">
+                            <span class="text-sunny-400 text-base">★★★★★</span>
+                            <span>${p.rating} (${p.reviews} Pet Parent Reviews)</span>
+                        </div>
+                        <p class="text-sm text-navy-700 font-medium leading-relaxed mb-4">${p.description}</p>
+                        <ul class="space-y-1.5 mb-6 bg-white p-3.5 rounded-2xl border-2 border-navy-800">
+                            ${p.highlights.map(h => `<li class="text-xs font-bold text-navy-800 flex items-center gap-2"><span class="text-skybrand-500">✔</span> ${h}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="flex items-center justify-between gap-4 pt-3 border-t-2 border-butter-200">
+                        <div>
+                            <span class="text-[11px] font-bold text-navy-700 block">Price</span>
+                            <span class="font-display font-bold text-2xl text-navy-800">${formatProductPrice(p)}</span>
+                        </div>
+                        <button onclick="addToCart(${p.id}); closeQuickView();" class="flex-1 py-3.5 px-5 rounded-2xl bg-skybrand-500 hover:bg-skybrand-400 text-white font-display font-bold text-base border-2 border-navy-800 shadow-cartoon">
+                            + Add to Bag
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeQuickView() {
+            const modal = document.getElementById('quickview-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ==========================================
+        // 7. SHOPPING CART & EXPRESS CHECKOUT
+        // ==========================================
+        function getProductById(id) {
+            if (id === STARTER_BUNDLE.id) return STARTER_BUNDLE;
+            return PRODUCTS.find(p => p.id === id);
+        }
+
+        function openCart() {
+            document.getElementById('cart-overlay').classList.remove('hidden');
+            document.getElementById('cart-drawer').classList.remove('translate-x-full');
+            renderCart();
+        }
+
+        function closeCart() {
+            document.getElementById('cart-overlay').classList.add('hidden');
+            document.getElementById('cart-drawer').classList.add('translate-x-full');
+        }
+
+        function addToCart(productId) {
+            const existing = state.cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                state.cart.push({ id: productId, qty: 1 });
+            }
+            const item = getProductById(productId);
+            updateCartBadge();
+            renderCart();
+            showToast(`Added "${item.name}" to your bag!`);
+        }
+
+        function addStarterBundle() {
+            addToCart(STARTER_BUNDLE.id);
+            openCart();
+        }
+
+        function updateQuantity(productId, delta) {
+            const idx = state.cart.findIndex(item => item.id === productId);
+            if (idx === -1) return;
+            state.cart[idx].qty += delta;
+            if (state.cart[idx].qty <= 0) {
+                state.cart.splice(idx, 1);
+            }
+            updateCartBadge();
+            renderCart();
+        }
+
+        function updateCartBadge() {
+            const total = state.cart.reduce((sum, i) => sum + i.qty, 0);
+            const badge = document.getElementById('cart-badge');
+            badge.textContent = total;
+            badge.classList.add('scale-125');
+            setTimeout(() => badge.classList.remove('scale-125'), 200);
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
+            const countEl = document.getElementById('drawer-item-count');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const shippingEl = document.getElementById('cart-shipping');
+            const totalEl = document.getElementById('cart-total');
+            const progText = document.getElementById('shipping-progress-text');
+            const progBar = document.getElementById('shipping-progress-bar');
+
+            footer.classList.remove('hidden');
+            const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+            countEl.textContent = `${totalQty} ${totalQty === 1 ? 'item' : 'items'}`;
+
+            if (state.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-14 space-y-3">
+                        <div class="text-5xl">🐶🐱</div>
+                        <h3 class="font-display font-bold text-xl text-navy-800">Your bag is waiting for treats!</h3>
+                        <p class="text-xs font-semibold text-navy-700 max-w-xs mx-auto">Add cloud beds, feather wands, or tasty dental chews for your furry friend.</p>
+                        <button onclick="closeCart()" class="mt-2 px-5 py-2.5 rounded-xl bg-sunny-400 text-navy-800 text-xs font-extrabold border-2 border-navy-800 shadow-cartoon-sm">Browse Store</button>
+                    </div>
+                `;
+                subtotalEl.textContent = formatCurrency(0, 0);
+                shippingEl.textContent = formatCurrency(0, 0);
+                totalEl.textContent = formatCurrency(0, 0);
+                progBar.style.width = '0%';
+                progText.textContent = `Add ${formatCurrency(FREE_SHIP_PKR, FREE_SHIP_USD)} more for FREE Nationwide Delivery!`;
+                return;
+            }
+
+            let subPKR = 0;
+            let subUSD = 0;
+
+            container.innerHTML = state.cart.map(entry => {
+                const p = getProductById(entry.id);
+                if (!p) return '';
+                subPKR += p.pricePKR * entry.qty;
+                subUSD += p.priceUSD * entry.qty;
+
+                return `
+                    <div class="flex gap-3.5 bg-white p-3.5 rounded-2xl border-2 border-navy-800 shadow-cartoon-sm">
+                        <img src="${p.image}" alt="${p.name}" class="w-18 h-18 rounded-xl object-cover border border-navy-800 shrink-0">
+                        <div class="flex-1 min-w-0 flex flex-col justify-between">
+                            <div>
+                                <h4 class="font-display font-bold text-sm text-navy-800 truncate">${p.name}</h4>
+                                <p class="text-xs font-extrabold text-skybrand-600 mt-0.5">${formatProductPrice(p)}</p>
+                            </div>
+                            <div class="flex items-center justify-between mt-2">
+                                <div class="inline-flex items-center bg-butter-100 rounded-xl border-2 border-navy-800">
+                                    <button onclick="updateQuantity(${p.id}, -1)" class="w-7 h-7 font-extrabold text-navy-800 hover:bg-sunny-300 rounded-l-lg">−</button>
+                                    <span class="px-2.5 text-xs font-extrabold text-navy-800">${entry.qty}</span>
+                                    <button onclick="updateQuantity(${p.id}, 1)" class="w-7 h-7 font-extrabold text-navy-800 hover:bg-sunny-300 rounded-r-lg">+</button>
+                                </div>
+                                <button onclick="updateQuantity(${p.id}, -${entry.qty})" class="text-xs font-extrabold text-coral-500 hover:underline">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const unlocked = state.currency === 'PKR' ? subPKR >= FREE_SHIP_PKR : subUSD >= FREE_SHIP_USD;
+            const remPKR = Math.max(0, FREE_SHIP_PKR - subPKR);
+            const remUSD = Math.max(0, FREE_SHIP_USD - subUSD);
+            const pct = state.currency === 'PKR'
+                ? Math.min(100, (subPKR / FREE_SHIP_PKR) * 100)
+                : Math.min(100, (subUSD / FREE_SHIP_USD) * 100);
+
+            progBar.style.width = `${pct}%`;
+            if (unlocked) {
+                progText.innerHTML = `🎉 You unlocked <span class="text-skybrand-600 underline">FREE Nationwide Delivery!</span>`;
+                shippingEl.textContent = 'FREE';
+            } else {
+                progText.innerHTML = `Add <strong>${formatCurrency(remPKR, remUSD)}</strong> more for FREE delivery!`;
+                shippingEl.textContent = formatCurrency(SHIP_FEE_PKR, SHIP_FEE_USD);
+            }
+
+            const totalPKR = subPKR + (unlocked ? 0 : SHIP_FEE_PKR);
+            const totalUSD = subUSD + (unlocked ? 0 : SHIP_FEE_USD);
+            subtotalEl.textContent = formatCurrency(subPKR, subUSD);
+            totalEl.textContent = formatCurrency(totalPKR, totalUSD);
+        }
+
+        function openExpressCheckout() {
+            if (state.cart.length === 0) return;
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
+            footer.classList.add('hidden');
+
+            container.innerHTML = `
+                <form onsubmit="confirmExpressOrder(event)" class="bg-white p-5 rounded-3xl border-2 border-navy-800 shadow-cartoon space-y-4">
+                    <div class="flex items-center justify-between border-b-2 border-butter-200 pb-3">
+                        <h3 class="font-display font-bold text-lg text-navy-800">⚡ Express Delivery Details</h3>
+                        <button type="button" onclick="renderCart()" class="text-xs font-extrabold text-skybrand-600 underline">← Back to Bag</button>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-navy-800 mb-1">Pet Parent Full Name</label>
+                        <input type="text" required placeholder="e.g., Ayesha Tariq" class="w-full px-3.5 py-2.5 rounded-xl bg-butter-50 border-2 border-navy-800 text-sm font-semibold outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-navy-800 mb-1">Phone / WhatsApp Number</label>
+                        <input type="tel" required placeholder="0300-1234567" class="w-full px-3.5 py-2.5 rounded-xl bg-butter-50 border-2 border-navy-800 text-sm font-semibold outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-navy-800 mb-1">City & Delivery Address</label>
+                        <input type="text" required placeholder="House #, Street, Lahore / Karachi / Islamabad" class="w-full px-3.5 py-2.5 rounded-xl bg-butter-50 border-2 border-navy-800 text-sm font-semibold outline-none">
+                    </div>
+                    <div class="bg-butter-200 p-3 rounded-xl border border-navy-800 text-xs font-bold text-navy-800">
+                        💵 Payment Method: <strong>Cash on Delivery (COD)</strong>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-2xl bg-coral-500 hover:bg-coral-400 text-white font-display font-bold text-base border-2 border-navy-800 shadow-cartoon">
+                        Confirm Royal Order 🐾
+                    </button>
+                </form>
+            `;
+        }
+
+        function confirmExpressOrder(e) {
+            e.preventDefault();
+            const orderNum = Math.floor(10000 + Math.random() * 90000);
+            state.cart = [];
+            updateCartBadge();
+
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = `
+                <div class="bg-white p-6 rounded-3xl border-2 border-navy-800 shadow-cartoon text-center space-y-4">
+                    <div class="w-16 h-16 rounded-full bg-sunny-400 border-2 border-navy-800 flex items-center justify-center text-3xl mx-auto">🎉</div>
+                    <h3 class="font-display font-bold text-2xl text-navy-800">Order #PP-${orderNum} Confirmed!</h3>
+                    <p class="text-sm font-semibold text-navy-700 leading-relaxed">
+                        Thank you for shopping at <strong>Pets Palace</strong>! Our happy paws team is packing your goodies for 24–48h dispatch.
+                    </p>
+                    <button onclick="closeCart(); renderCart();" class="w-full py-3 rounded-2xl bg-skybrand-500 text-white font-display font-bold border-2 border-navy-800 shadow-cartoon-sm">
+                        Continue Shopping
+                    </button>
+                </div>
+            `;
+            showToast(`Order #PP-${orderNum} placed! Happy tails ahead!`);
+        }
+
+        // ==========================================
+        // 8. UI HELPERS & INITIALIZATION
+        // ==========================================
+        function toggleSearchBar() {
+            const drawer = document.getElementById('search-drawer');
+            drawer.classList.toggle('hidden');
+            if (!drawer.classList.contains('hidden')) {
+                document.getElementById('search-input').focus();
+            }
+        }
+
+        function handleNewsletter(e) {
+            e.preventDefault();
+            const inp = document.getElementById('newsletter-email');
+            if (inp.value) {
+                showToast(`Welcome to Pets Palace! 15% code sent to ${inp.value}`);
+                inp.value = '';
+            }
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        document.getElementById('quickview-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeQuickView();
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateWishlistBadge();
+            updateCartBadge();
+            renderCart();
+        });
+    </script>
+</body>
+</html>

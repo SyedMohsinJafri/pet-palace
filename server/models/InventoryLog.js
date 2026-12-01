@@ -1,0 +1,2 @@
+import mongoose from "mongoose";
+export default mongoose.model("InventoryLog",new mongoose.Schema({product:{type:mongoose.Schema.Types.ObjectId,ref:"Product",required:true},change:{type:Number,required:true},reason:{type:String,required:true},order:{type:mongoose.Schema.Types.ObjectId,ref:"Order"},createdBy:{type:mongoose.Schema.Types.ObjectId,ref:"User"}},{timestamps:true}));

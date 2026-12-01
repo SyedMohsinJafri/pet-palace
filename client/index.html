@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pets Palace | Happy Paws, Loving Hearts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Fredoka"', 'sans-serif'],
+                    },
+                    colors: {
+                        butter: {
+                            50: '#FFFDF2',
+                            100: '#FFFCE6',
+                            200: '#FFF9D6',
+                            300: '#FFF2B2',
+                        },
+                        navy: {
+                            700: '#2A3B66',
+                            800: '#1E2B4D',
+                            900: '#141D36',
+                        },
+                        skybrand: {
+                            50: '#EBF8FF',
+                            100: '#D4F0FF',
+                            400: '#38B6FF',
+                            500: '#1496D4',
+                            600: '#0E78AB',
+                        },
+                        sunny: {
+                            100: '#FFF6CC',
+                            300: '#FFEA79',
+                            400: '#FFD23F',
+                            500: '#F5BE18',
+                        },
+                        coral: {
+                            50: '#FFF0EF',
+                            100: '#FFE0DE',
+                            400: '#F65A52',
+                            500: '#EF3E36',
+                            600: '#D62C24',
+                        }
+                    },
+                    boxShadow: {
+                        'cartoon': '0 4px 0 0 #1E2B4D',
+                        'cartoon-sm': '0 3px 0 0 #1E2B4D',
+                        'cartoon-lg': '0 7px 0 0 #1E2B4D',
+                        'soft-sky': '0 14px 35px -10px rgba(20, 150, 212, 0.22)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+/* =========================================
+   PETS PALACE - RESPONSIVE MEDIA QUERIES
+========================================= */
+
+@media (min-width: 1441px) {
+    .max-w-7xl { max-width: 1400px !important; }
+    section { padding-left: 40px; padding-right: 40px; }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .max-w-7xl { padding-left: 24px; padding-right: 24px; }
+    h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+    .grid { gap: 20px; }
+    img { max-width: 100%; }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+    .max-w-7xl { padding-left: 20px; padding-right: 20px; }
+    section { padding-top: 55px; padding-bottom: 55px; }
+    h1 { font-size: 2.8rem; line-height: 1.15; }
+    h2 { font-size: 2rem; }
+    .grid { gap: 18px; }
+    .w-72.h-72 { width: 280px; height: 280px; }
+    body { overflow-x: hidden; }
+}
+
+@media (min-width: 481px) and (max-width: 640px) {
+    .max-w-7xl { padding-left: 18px; padding-right: 18px; }
+    section { padding-top: 45px; padding-bottom: 45px; }
+    h1 { font-size: 2.4rem; line-height: 1.15; }
+    h2 { font-size: 1.8rem; }
+    p { line-height: 1.6; }
+    .w-72.h-72 { width: 250px; height: 250px; }
+    .grid { gap: 14px; }
+    img { max-width: 100%; height: auto; }
+    #quickview-modal .max-w-2xl,
+    #cart-drawer,
+    #wishlist-drawer { width: 95% !important; max-width: 95% !important; }
+}
+
+@media (max-width: 480px) {
+    html { overflow-x: hidden; }
+    body { overflow-x: hidden; width: 100%; }
+    .max-w-7xl { width: 100%; padding-left: 14px; padding-right: 14px; }
+    section { padding-top: 35px; padding-bottom: 35px; }
+    h1 { font-size: 2rem; line-height: 1.15; }
+    h2 { font-size: 1.6rem; line-height: 1.25; }
+    h3 { font-size: 1.1rem; }
+    p { font-size: 14px; line-height: 1.6; }
+    header .max-w-7xl { gap: 8px; }
+    header img { max-width: 42px; }
+    header button { min-width: 36px; }
+    .w-72.h-72 { width: 220px; height: 220px; }
+    button { max-width: 100%; }
+    .grid { gap: 12px; }
+    .grid > div { min-width: 0; }
+    img { max-width: 100%; object-fit: cover; }
+    input, select, textarea { max-width: 100%; min-width: 0; font-size: 14px; }
+    #quickview-modal .max-w-2xl { width: 94% !important; max-width: 94% !important; margin: 10px auto; max-height: 90vh; overflow-y: auto; }
+    #cart-drawer, #wishlist-drawer { width: 100% !important; max-width: 100% !important; }
+    footer { text-align: center; }
+    footer .grid { gap: 25px; }
+}
+
+@media (max-width: 380px) {
+    h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.45rem; }
+    .max-w-7xl { padding-left: 10px; padding-right: 10px; }
+    .w-72.h-72 { width: 190px; height: 190px; }
+    button { font-size: 12px; }
+    .grid { gap: 9px; }
+}
+
+* { box-sizing: border-box; }
+html, body { max-width: 100%; }
+img, video { max-width: 100%; }
+
+@media screen and (max-width: 640px) {
+    html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+    .hero-logo { width: 50px !important; max-width: 40vw; height: auto !important; }
+    .logo img { max-width: 130px; height: auto; }
+    .hero { display: flex; flex-direction: column; width: 100%; text-align: center; }
+    .hero-content, .hero-image { width: 100%; max-width: 100%; }
+    .hero-image img { max-width: 85%; height: auto; }
+    .hero button { width: 100%; max-width: 100%; }
+    .hero-image { position: relative; right: auto; left: auto; transform: none; }
+}
+
+@media screen and (max-width: 560px) {
+    header .max-w-7xl { gap: 5px; }
+    header img { max-width: 30px !important; height: auto; object-fit: contain; }
+
+    /* Icon buttons (search, wishlist, bag) stay as small circles */
+    header button {
+        min-width: 36px !important;
+        width: 36px;
+        height: 36px;
+        flex-shrink: 1;
+        padding: 5px;
+    }
+
+    /* Category buttons keep their pill shape and text */
+    header .desktop-nav button,
+    header .secondary-bar button {
+        width: auto !important;
+        height: auto !important;
+        min-width: 0 !important;
+        padding: 6px 10px !important;
+        font-size: 12px !important;
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+}
+
+/* =========================================
+   CATEGORY LINKS
+   1000px and up: inside the main navbar
+   Below 1000px: centered second bar under the navbar
+========================================= */
+.desktop-nav { display: none; }
+.secondary-bar { display: block; }
+
+@media (min-width: 1000px) {
+    .desktop-nav { display: flex; }
+    .secondary-bar { display: none; }
+}
+
+/* Second bar: wraps and centers, never overflows the screen */
+#secondary-nav { width: 100%; }
+#secondary-nav .cat-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+#secondary-nav .cat-row button { white-space: nowrap; }
+
+/* Tablets: 641px - 999px */
+@media (min-width: 641px) and (max-width: 999px) {
+    #secondary-nav .cat-row button {
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+}
+
+/* Phones: 640px and below */
+@media (max-width: 640px) {
+    .secondary-bar { padding-left: 8px; padding-right: 8px; }
+    #secondary-nav { padding-left: 0; padding-right: 0; }
+    #secondary-nav .cat-row { gap: 6px; }
+    #secondary-nav .cat-row button {
+        padding: 6px 10px;
+        font-size: 12px;
+        border-width: 2px;
+    }
+}
+    </style>
+
+</head>
+<body class="bg-butter-100 text-navy-800 font-sans antialiased selection:bg-sunny-400 selection:text-navy-800 overflow-x-hidden">
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+  
+</body>
+</html>

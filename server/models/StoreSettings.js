@@ -1,0 +1,2 @@
+import mongoose from "mongoose";
+export default mongoose.model("StoreSettings",new mongoose.Schema({key:{type:String,unique:true,required:true},storeName:{type:String,default:"Pets Palace"},shippingFee:{type:Number,default:250},freeShippingThreshold:{type:Number,default:5000},contactEmail:String,contactPhone:String},{timestamps:true}));

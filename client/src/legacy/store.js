@@ -2,6 +2,8 @@
         // 1. DATABASE CATALOG
         // ==========================================
         var PRODUCTS = [];
+var quickViewImages = [];
+var quickViewImageIndex = 0;
         var authenticatedCustomer = false;
 
         function normalizeProduct(p) {
@@ -18,6 +20,7 @@
                 pricePKR: p.price,
                 priceUSD: p.priceUSD || 0,
                 image: p.image || p.images?.[0] || "https://placehold.co/600x600/FFFCE6/1E2B4D?text=Pets+Palace",
+                images: [...new Set([p.image, ...(p.images || [])].filter(Boolean))],
                 fallbackText: encodeURIComponent(p.name),
                 description: p.description || "",
                 highlights: p.highlights?.length ? p.highlights : ["Quality-tested for happy pets"],
@@ -50,7 +53,6 @@
             currency: 'PKR',
             activeCategory: 'All',
             onlyBestSellers: false,
-            searchQuery: '',
             wishlist: [],
             cart: []
         };
@@ -93,26 +95,30 @@
             document.getElementById('shop-collection').scrollIntoView({ behavior: 'smooth' });
         }
 
-        function handleSearch(val) {
-            state.searchQuery = val.trim().toLowerCase();
-            renderProducts();
-        }
-
-        function clearSearch() {
-            const inp = document.getElementById('search-input');
-            if (inp) inp.value = '';
-            state.searchQuery = '';
-            renderProducts();
-        }
-
         function resetFilters() {
             state.activeCategory = 'All';
             state.onlyBestSellers = false;
-            state.searchQuery = '';
-            const inp = document.getElementById('search-input');
-            if (inp) inp.value = '';
             updateFilterPills();
             renderProducts();
+        }
+
+        function renderCategoryPills(categories) {
+            const container = document.getElementById('category-pills');
+            if (!container) return;
+            const allButton = `
+                <button onclick="setCategoryFilter('All')" data-category="All" class="filter-pill px-4 py-2 rounded-full text-sm font-extrabold whitespace-nowrap border-2 border-navy-800 bg-navy-800 text-sunny-400 shadow-cartoon-sm transition-all">
+                    All Essentials
+                </button>`;
+            const categoryButtons = categories.map(category => {
+                const name = escapeHtml(category.name);
+                const argument = inlineArgument(category.name);
+                return `
+                    <button onclick="setCategoryFilter(${argument})" data-category="${name}" class="filter-pill px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap border-2 border-navy-800 bg-butter-100 text-navy-800 hover:bg-sunny-300 transition-all">
+                        ${name}
+                    </button>`;
+            }).join("");
+            container.innerHTML = allButton + categoryButtons;
+            updateFilterPills();
         }
 
         function updateFilterPills() {
@@ -135,18 +141,12 @@
             const filtered = PRODUCTS.filter(p => {
                 const matchCat = state.activeCategory === 'All' || p.category === state.activeCategory || (state.activeCategory === 'Cats' && p.petTag === 'Cat') || (state.activeCategory === 'Dogs' && p.petTag === 'Dog');
                 const matchBest = !state.onlyBestSellers || p.bestSeller;
-                const matchSearch = !state.searchQuery ||
-                    p.name.toLowerCase().includes(state.searchQuery) ||
-                    p.category.toLowerCase().includes(state.searchQuery) ||
-                    p.petTag.toLowerCase().includes(state.searchQuery);
-                return matchCat && matchBest && matchSearch;
+                return matchCat && matchBest;
             });
 
-            if (state.onlyBestSellers || state.searchQuery) {
+            if (state.onlyBestSellers) {
                 statusBar.classList.remove('hidden');
-                statusText.textContent = state.onlyBestSellers
-                    ? `★ Showing Best Sellers (${filtered.length} items)`
-                    : `🔍 Results for "${state.searchQuery}" (${filtered.length} items)`;
+                statusText.textContent = `★ Showing Best Sellers (${filtered.length} items)`;
             } else {
                 statusBar.classList.add('hidden');
             }
@@ -302,12 +302,19 @@
             const p = PRODUCTS.find(item => item.id === productId);
             if (!p) return;
 
+            quickViewImages = p.images.length ? p.images : [p.image];
+            quickViewImageIndex = 0;
             const modal = document.getElementById('quickview-modal');
             const content = document.getElementById('quickview-content');
 
             content.innerHTML = `
                 <div class="relative bg-white aspect-square md:aspect-auto border-b-2 md:border-b-0 md:border-r-2 border-navy-800">
-                    <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" onerror="this.onerror=null;this.src='https://placehold.co/600x600/FFFCE6/1E2B4D?text=${p.fallbackText}';" class="w-full h-full object-cover">
+                    <img id="quickview-image" src="${escapeHtml(quickViewImages[0])}" alt="${escapeHtml(p.name)}" onerror="this.onerror=null;this.src='https://placehold.co/600x600/FFFCE6/1E2B4D?text=${p.fallbackText}';" class="w-full h-full object-cover">
+                    ${quickViewImages.length > 1 ? `
+                        <button onclick="changeQuickViewImage(-1)" aria-label="Previous product photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/95 border-2 border-navy-800 font-extrabold text-navy-800 shadow-cartoon-sm">‹</button>
+                        <button onclick="changeQuickViewImage(1)" aria-label="Next product photo" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/95 border-2 border-navy-800 font-extrabold text-navy-800 shadow-cartoon-sm">›</button>
+                        <span id="quickview-image-count" aria-live="polite" class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/95 border border-navy-800 text-xs font-extrabold text-navy-800">1 / ${quickViewImages.length}</span>
+                    ` : ""}
                     <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-extrabold border-2 border-navy-800 ${p.petTag === 'Dog' ? 'bg-sunny-300 text-navy-800' : 'bg-skybrand-400 text-white'}">
                         ${p.petTag === 'Dog' ? '🐶 Dog Essential' : '🐱 Cat Favorite'}
                     </span>
@@ -342,6 +349,13 @@
 
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+        }
+
+        function changeQuickViewImage(direction) {
+            if (quickViewImages.length < 2) return;
+            quickViewImageIndex = (quickViewImageIndex + direction + quickViewImages.length) % quickViewImages.length;
+            document.getElementById('quickview-image').src = quickViewImages[quickViewImageIndex];
+            document.getElementById('quickview-image-count').textContent = `${quickViewImageIndex + 1} / ${quickViewImages.length}`;
         }
 
         function closeQuickView() {
@@ -562,14 +576,6 @@
         // ==========================================
         // 8. UI HELPERS & INITIALIZATION
         // ==========================================
-        function toggleSearchBar() {
-            const drawer = document.getElementById('search-drawer');
-            drawer.classList.toggle('hidden');
-            if (!drawer.classList.contains('hidden')) {
-                document.getElementById('search-input').focus();
-            }
-        }
-
         async function handleNewsletter(e) {
             e.preventDefault();
             const inp = document.getElementById('newsletter-email');
@@ -628,10 +634,11 @@
                 const meResponse = await fetch("/api/auth/me", { credentials: "include" });
                 authenticatedCustomer = meResponse.ok;
 
-                const [productsResponse, settingsResponse, reviewsResponse, guestCart, guestWishlist] = await Promise.all([
+                const [productsResponse, settingsResponse, reviewsResponse, categoriesResponse, guestCart, guestWishlist] = await Promise.all([
                     fetch("/api/products"),
                     fetch("/api/store-settings"),
                     fetch("/api/reviews"),
+                    fetch("/api/categories"),
                     Promise.resolve(JSON.parse(localStorage.getItem("petsPalaceCart") || "[]")),
                     Promise.resolve(JSON.parse(localStorage.getItem("petsPalaceWishlist") || "[]"))
                 ]);
@@ -641,8 +648,11 @@
                 if (!settingsResponse.ok) throw new Error(settingsData.message || "Unable to load store settings");
                 const reviewsData = await reviewsResponse.json();
                 if (!reviewsResponse.ok) throw new Error(reviewsData.message || "Unable to load customer reviews");
+                const categoriesData = await categoriesResponse.json();
+                if (!categoriesResponse.ok) throw new Error(categoriesData.message || "Unable to load categories");
                 PRODUCTS = (productsData.products || []).map(normalizeProduct);
                 renderCustomerReviews(reviewsData.reviews || []);
+                renderCategoryPills(categoriesData.categories || []);
                 FREE_SHIP_PKR = Number(settingsData.settings?.freeShippingThreshold || FREE_SHIP_PKR);
                 SHIP_FEE_PKR = Number(settingsData.settings?.shippingFee ?? SHIP_FEE_PKR);
                 const threshold = `PKR ${FREE_SHIP_PKR.toLocaleString()}`;
@@ -690,10 +700,10 @@
         }
 
         Object.assign(window, {
-            setCategoryFilter, navigateAndFilter, handleSearch, clearSearch, resetFilters,
-            toggleWishlist, openWishlist, closeWishlist, openQuickView, closeQuickView,
+            setCategoryFilter, navigateAndFilter, resetFilters,
+            toggleWishlist, openWishlist, closeWishlist, openQuickView, changeQuickViewImage, closeQuickView,
             addToCart, updateQuantity, openCart, closeCart,
-            openExpressCheckout, confirmExpressOrder, toggleSearchBar, handleNewsletter,
+            openExpressCheckout, confirmExpressOrder, handleNewsletter,
             renderCart
         });
         loadDatabaseStore();

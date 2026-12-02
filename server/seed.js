@@ -15,7 +15,7 @@ try {
     const slug = name.toLowerCase();
     await Category.updateOne(
       { slug },
-      { $setOnInsert: { name, slug, isActive: true } },
+      { $set: { name, slug, isActive: true } },
       { upsert: true }
     );
   }

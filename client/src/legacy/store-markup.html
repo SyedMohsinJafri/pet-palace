@@ -77,13 +77,6 @@
                 <!-- Right Controls -->
                 <div class="flex items-center gap-2 sm:gap-2.5">
 
-                    <!-- Instant Search Trigger -->
-                    <button onclick="toggleSearchBar()" aria-label="Search products" class="p-2.5 rounded-full bg-white hover:bg-sunny-300 text-navy-800 border-2 border-navy-800 shadow-cartoon-sm transition-colors">
-                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
-                        </svg>
-                    </button>
-
                     <!-- Wishlist Heart Drawer Button -->
                     <button onclick="openWishlist()" aria-label="Open wishlist" class="relative p-2.5 rounded-full bg-white hover:bg-coral-50 text-navy-800 border-2 border-navy-800 shadow-cartoon-sm transition-colors">
                         <svg class="w-4 h-4 sm:w-5 sm:h-5 text-coral-500" fill="currentColor" viewBox="0 0 24 24">
@@ -99,19 +92,11 @@
                         </svg>
                         <span id="cart-badge" class="absolute -top-2 -right-1.5 bg-coral-500 text-white border-2 border-navy-800 text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center transition-transform">0</span>
                     </button>
+
+                    <a href="/login" aria-label="Customer account" title="Customer account" class="p-2.5 rounded-full bg-white hover:bg-sunny-300 text-navy-800 border-2 border-navy-800 shadow-cartoon-sm transition-colors text-sm font-extrabold">👤</a>
                 </div>
             </div>
 
-            <!-- Collapsible Instant Search Bar -->
-            <div id="search-drawer" class="hidden pb-4">
-                <div class="relative max-w-2xl mx-auto">
-                    <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="Search cloud beds, feather wands, grain-free kibble, dental chews..." class="w-full pl-11 pr-20 py-3 rounded-2xl bg-white border-2 border-navy-800 focus:ring-4 focus:ring-sunny-300 outline-none text-sm font-semibold text-navy-800 shadow-cartoon-sm">
-                    <svg class="w-5 h-5 text-skybrand-500 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
-                    </svg>
-                    <button onclick="clearSearch()" class="absolute right-3 top-2.5 text-xs font-extrabold bg-butter-200 hover:bg-sunny-400 text-navy-800 px-2.5 py-1 rounded-xl border border-navy-800">Clear</button>
-                </div>
-            </div>
         </div>
 
         <!-- Secondary Category Bar: below 1000px only, centered, wraps instead of overflowing -->

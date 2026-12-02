@@ -106,14 +106,14 @@ var quickViewImageIndex = 0;
             const container = document.getElementById('category-pills');
             if (!container) return;
             const allButton = `
-                <button onclick="setCategoryFilter('All')" data-category="All" class="filter-pill px-4 py-2 rounded-full text-sm font-extrabold whitespace-nowrap border-2 border-navy-800 bg-navy-800 text-sunny-400 shadow-cartoon-sm transition-all">
+                <button onclick="setCategoryFilter('All')" data-category="All" class="filter-pill shrink-0 px-5 py-2.5 rounded-full text-base font-bold whitespace-nowrap border-2 border-navy-800 bg-navy-800 text-sunny-400 transition-all">
                     All Essentials
                 </button>`;
             const categoryButtons = categories.map(category => {
                 const name = escapeHtml(category.name);
                 const argument = inlineArgument(category.name);
                 return `
-                    <button onclick="setCategoryFilter(${argument})" data-category="${name}" class="filter-pill px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap border-2 border-navy-800 bg-butter-100 text-navy-800 hover:bg-sunny-300 transition-all">
+                    <button onclick="setCategoryFilter(${argument})" data-category="${name}" class="filter-pill shrink-0 px-5 py-2.5 rounded-full text-base font-semibold whitespace-nowrap border-2 border-navy-800 bg-butter-50 text-navy-800 hover:bg-sunny-300 transition-all">
                         ${name}
                     </button>`;
             }).join("");
@@ -125,9 +125,9 @@ var quickViewImageIndex = 0;
             document.querySelectorAll('.filter-pill').forEach(btn => {
                 const cat = btn.getAttribute('data-category');
                 if (cat === state.activeCategory && !state.onlyBestSellers) {
-                    btn.className = "filter-pill px-4 py-2 rounded-full text-sm font-extrabold whitespace-nowrap border-2 border-navy-800 bg-navy-800 text-sunny-400 shadow-cartoon-sm transition-all";
+                    btn.className = "filter-pill shrink-0 px-5 py-2.5 rounded-full text-base font-bold whitespace-nowrap border-2 border-navy-800 bg-navy-800 text-sunny-400 transition-all";
                 } else {
-                    btn.className = "filter-pill px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap border-2 border-navy-800 bg-butter-100 text-navy-800 hover:bg-sunny-300 transition-all";
+                    btn.className = "filter-pill shrink-0 px-5 py-2.5 rounded-full text-base font-semibold whitespace-nowrap border-2 border-navy-800 bg-butter-50 text-navy-800 hover:bg-sunny-300 transition-all";
                 }
             });
         }

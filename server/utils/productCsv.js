@@ -209,7 +209,7 @@ function parseProductRow(row, rowNumber, defaultStock, errors) {
     options: mappedOptions,
     variants: mappedVariants,
     stock: explicitStock ?? (hasAvailableVariant ? defaultStock : 0),
-    isActive: Boolean(String(row.published_at || "").trim()),
+    isActive: true,
     isBundle,
     bestSeller: false,
     rating: 0,

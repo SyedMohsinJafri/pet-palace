@@ -308,7 +308,7 @@ var quickViewImageIndex = 0;
             const content = document.getElementById('quickview-content');
 
             content.innerHTML = `
-                <div class="relative bg-white aspect-square md:aspect-auto border-b-2 md:border-b-0 md:border-r-2 border-navy-800">
+                <div class="quickview-image-panel relative bg-white aspect-square md:aspect-auto border-b-2 md:border-b-0 md:border-r-2 border-navy-800">
                     <img id="quickview-image" src="${escapeHtml(quickViewImages[0])}" alt="${escapeHtml(p.name)}" onerror="this.onerror=null;this.src='https://placehold.co/600x600/FFFCE6/1E2B4D?text=${p.fallbackText}';" class="w-full h-full object-cover">
                     ${quickViewImages.length > 1 ? `
                         <button onclick="changeQuickViewImage(-1)" aria-label="Previous product photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/95 border-2 border-navy-800 font-extrabold text-navy-800 shadow-cartoon-sm">‹</button>
@@ -319,12 +319,12 @@ var quickViewImageIndex = 0;
                         ${p.petTag === 'Dog' ? '🐶 Dog Essential' : '🐱 Cat Favorite'}
                     </span>
                 </div>
-                <div class="p-6 sm:p-7 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="text-xs font-extrabold uppercase tracking-wider text-skybrand-600">${escapeHtml(p.badge)}</span>
-                            <button onclick="closeQuickView()" class="w-8 h-8 rounded-full bg-white border-2 border-navy-800 font-bold text-navy-800 hover:bg-coral-100">✕</button>
-                        </div>
+                <div class="quickview-details p-6 sm:p-7">
+                    <div class="quickview-details-header flex items-center justify-between mb-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-skybrand-600">${escapeHtml(p.badge)}</span>
+                        <button onclick="closeQuickView()" aria-label="Close quick view" class="w-8 h-8 rounded-full bg-white border-2 border-navy-800 font-bold text-navy-800 hover:bg-coral-100">✕</button>
+                    </div>
+                    <div class="quickview-details-scroll">
                         <h3 class="font-display font-bold text-2xl text-navy-800 mb-2">${escapeHtml(p.name)}</h3>
                         <div class="flex items-center gap-2 text-xs font-extrabold mb-4">
                             <span class="text-sunny-400 text-base">${"★".repeat(Math.round(p.rating))}${"☆".repeat(5 - Math.round(p.rating))}</span>
@@ -335,7 +335,7 @@ var quickViewImageIndex = 0;
                             ${p.highlights.map(h => `<li class="text-xs font-bold text-navy-800 flex items-center gap-2"><span class="text-skybrand-500">✔</span> ${escapeHtml(h)}</li>`).join('')}
                         </ul>
                     </div>
-                    <div class="flex items-center justify-between gap-4 pt-3 border-t-2 border-butter-200">
+                    <div class="quickview-details-footer flex items-center justify-between gap-4 pt-3 border-t-2 border-butter-200">
                         <div>
                             <span class="text-[11px] font-bold text-navy-700 block">Price</span>
                             <span class="font-display font-bold text-2xl text-navy-800">${formatProductPrice(p)}</span>
@@ -467,20 +467,20 @@ var quickViewImageIndex = 0;
                 subUSD += p.priceUSD * entry.qty;
 
                 return `
-                    <div class="flex gap-3.5 bg-white p-3.5 rounded-2xl border-2 border-navy-800 shadow-cartoon-sm">
-                        <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" class="w-18 h-18 rounded-xl object-cover border border-navy-800 shrink-0">
+                    <div class="flex gap-2.5 bg-white p-2.5 rounded-xl border-2 border-navy-800 shadow-cartoon-sm">
+                        <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" class="w-14 h-14 rounded-lg object-cover border border-navy-800 shrink-0">
                         <div class="flex-1 min-w-0 flex flex-col justify-between">
                             <div>
                                 <h4 class="font-display font-bold text-sm text-navy-800 truncate">${escapeHtml(p.name)}</h4>
                                 <p class="text-xs font-extrabold text-skybrand-600 mt-0.5">${formatProductPrice(p)}</p>
                             </div>
-                            <div class="flex items-center justify-between mt-2">
+                            <div class="flex items-center justify-between mt-1">
                                 <div class="inline-flex items-center bg-butter-100 rounded-xl border-2 border-navy-800">
-                                    <button onclick="updateQuantity(${inlineArgument(p.id)}, -1)" class="w-7 h-7 font-extrabold text-navy-800 hover:bg-sunny-300 rounded-l-lg">−</button>
-                                    <span class="px-2.5 text-xs font-extrabold text-navy-800">${entry.qty}</span>
-                                    <button onclick="updateQuantity(${inlineArgument(p.id)}, 1)" class="w-7 h-7 font-extrabold text-navy-800 hover:bg-sunny-300 rounded-r-lg">+</button>
+                                    <button onclick="updateQuantity(${inlineArgument(p.id)}, -1)" class="w-6 h-6 font-extrabold text-navy-800 hover:bg-sunny-300 rounded-l-lg">−</button>
+                                    <span class="px-2 text-xs font-extrabold text-navy-800">${entry.qty}</span>
+                                    <button onclick="updateQuantity(${inlineArgument(p.id)}, 1)" class="w-6 h-6 font-extrabold text-navy-800 hover:bg-sunny-300 rounded-r-lg">+</button>
                                 </div>
-                                <button onclick="updateQuantity(${inlineArgument(p.id)}, -${entry.qty})" class="text-xs font-extrabold text-coral-500 hover:underline">Remove</button>
+                                <button onclick="updateQuantity(${inlineArgument(p.id)}, -${entry.qty})" class="text-[11px] font-extrabold text-coral-500 hover:underline">Remove</button>
                             </div>
                         </div>
                     </div>

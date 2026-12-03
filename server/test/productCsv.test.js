@@ -6,7 +6,7 @@ function csvCell(value) {
   return `"${String(value).replace(/"/g, '""')}"`;
 }
 
-function row({ id = "101", title = "Pet Master™ Cat Fountain", variants, options = [], images = "https://cdn.example.com/one.jpg | https://cdn.example.com/two.jpg", description = 'Fresh water, "quietly", all day\nEasy to clean.', extra = "" } = {}) {
+function row({ id = "101", title = "Pet Master™ Cat Fountain", variants, options = [], images = "https://cdn.example.com/one.jpg | https://cdn.example.com/two.jpg", description = 'Fresh water, "quietly", all day\nEasy to clean.', publishedAt = "2025-01-01", extra = "" } = {}) {
   return [
     id,
     title,
@@ -16,7 +16,7 @@ function row({ id = "101", title = "Pet Master™ Cat Fountain", variants, optio
     description,
     "cat-fountain",
     "https://shop.example.com/products/cat-fountain",
-    "2025-01-01",
+    publishedAt,
     images,
     JSON.stringify(options),
     JSON.stringify(variants),
@@ -42,12 +42,21 @@ test("parses quoted multiline CSV and preserves variants, images, and source fie
   assert.equal(result.products[0].name, "Cat Fountain");
   assert.equal(result.products[0].price, 1200);
   assert.equal(result.products[0].stock, 5);
+  assert.equal(result.products[0].isActive, true);
   assert.equal(result.products[0].petType, "Cat");
   assert.equal(result.products[0].category, "Cats");
   assert.equal(result.products[0].description, 'Fresh water, "quietly", all day\nEasy to clean.');
   assert.deepEqual(result.products[0].images, ["https://cdn.example.com/one.jpg", "https://cdn.example.com/two.jpg"]);
   assert.deepEqual(result.products[0].variants.map(variant => variant.price), [1200, 1800]);
   assert.deepEqual(result.products[0].options[0].values, ["Small", "Large"]);
+});
+
+test("imports products as active when the published date is blank", () => {
+  const csv = Buffer.from(`${headers}\n${row({ publishedAt: "", variants: [{ price: "1200", available: true }] })}`);
+  const result = parseProductCsv(csv);
+
+  assert.equal(result.errors.length, 0);
+  assert.equal(result.products[0].isActive, true);
 });
 
 test("uses explicit stock, chooses an available base price, and skips duplicate IDs or slugs", () => {

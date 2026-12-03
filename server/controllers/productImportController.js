@@ -28,11 +28,19 @@ export async function importProducts(req, res, next) {
           { legacyId: { $in: products.map(product => product.legacyId) } },
           { slug: { $in: products.map(product => product.slug) } }
         ]
-      }).select("legacyId slug").lean()
+      }).select("legacyId slug isActive").lean()
       : [];
-    const existingIds = new Set(existing.map(product => product.legacyId).filter(id => id != null));
-    const existingSlugs = new Set(existing.map(product => product.slug));
-    const newProducts = products.filter(product => !existingIds.has(product.legacyId) && !existingSlugs.has(product.slug));
+    const existingByLegacyId = new Map(existing.map(product => [product.legacyId, product]));
+    const existingBySlug = new Map(existing.map(product => [product.slug, product]));
+    const newProducts = [];
+    const productsToReactivate = [];
+    let alreadyActive = 0;
+    for (const product of products) {
+      const existingProduct = existingByLegacyId.get(product.legacyId) || existingBySlug.get(product.slug);
+      if (!existingProduct) newProducts.push(product);
+      else if (existingProduct.isActive) alreadyActive += 1;
+      else productsToReactivate.push(existingProduct._id);
+    }
 
     const validationResults = await Promise.all(newProducts.map(async product => {
       try {
@@ -50,21 +58,32 @@ export async function importProducts(req, res, next) {
         errors: validationErrors.slice(0, 25)
       });
     }
-    const result = newProducts.length
-      ? await Product.bulkWrite(newProducts.map(product => ({
+    const operations = [
+      ...productsToReactivate.map(id => ({
+        updateOne: {
+          filter: { _id: id, isActive: { $ne: true } },
+          update: { $set: { isActive: true } }
+        }
+      })),
+      ...newProducts.map(product => ({
         updateOne: {
           filter: { slug: product.slug },
           update: { $setOnInsert: product },
           upsert: true
         }
-      })), { ordered: false })
-      : { upsertedCount: 0 };
+      }))
+    ];
+    const result = operations.length
+      ? await Product.bulkWrite(operations, { ordered: false })
+      : { upsertedCount: 0, modifiedCount: 0 };
 
     const imported = result.upsertedCount || 0;
+    const activated = result.modifiedCount || 0;
     res.json({
       total: parsed.rowCount,
       imported,
-      skippedDuplicates: parsed.skippedDuplicates + products.length - newProducts.length + newProducts.length - imported
+      activated,
+      skippedDuplicates: parsed.skippedDuplicates + alreadyActive + newProducts.length - imported
     });
   } catch (error) {
     next(error);
